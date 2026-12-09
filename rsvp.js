@@ -52,8 +52,8 @@ const translations = {
     "giây"
   ],
   "travel": [
-    "交通與地圖",
-    "Đường đi và bản đồ"
+    "婚禮場地",
+    "Địa điểm tổ chức"
   ],
   "map": [
     "用 Google Maps 查看場地",
@@ -210,27 +210,17 @@ const translations = {
   "decliningThanks": [
     "謝謝您的回覆，也謝謝您與我們分享這份喜悅。",
     "Cảm ơn bạn đã phản hồi và cùng chia sẻ niềm vui với chúng mình."
+  ],
+  "chatSwitch": [
+    "語言已切換，請確認這個聯絡帳號。",
+    "Đã đổi ngôn ngữ. Vui lòng kiểm tra tài khoản liên hệ này."
   ]
 };
-const lang = new URL(location.href).searchParams.get("lang") === "vi" ? "vi" : "zh";
+let lang = new URL(location.href).searchParams.get("lang") === "vi" ? "vi" : "zh";
 const msg = (key) => translations[key][lang === "vi" ? 1 : 0];
 const byId = (id) => document.getElementById(id);
 const cutoff = Date.parse("2027-04-11T00:00:00+07:00");
 const checkIn = Date.parse("2027-05-15T18:00:00+07:00");
-
-document.documentElement.lang = lang === "vi" ? "vi" : "zh-Hant";
-byId(lang).setAttribute("aria-current", "page");
-document.querySelectorAll("[data-t]").forEach((element) => {
-  element.textContent = msg(element.dataset.t);
-});
-document.querySelectorAll("[data-aria]").forEach((element) => {
-  element.setAttribute("aria-label", msg(element.dataset.aria));
-});
-document.querySelectorAll(".languages a").forEach((link) => {
-  link.addEventListener("click", () => {
-    link.hash = location.hash;
-  });
-});
 
 const colors = [
   ["#f4f0e4", "淺奶油", "Kem nhạt"], ["#d9bfa5", "沙米", "Be cát"],
@@ -238,21 +228,80 @@ const colors = [
   ["#bfd9eb", "淺藍", "Xanh nhạt"], ["#cce8da", "薄荷綠", "Xanh mint"],
   ["#9ca995", "鼠尾草綠", "Xanh sage"]
 ];
-for (const [color, zh, vi] of colors) {
-  const item = document.createElement("li");
-  const swatch = document.createElement("span");
-  swatch.className = "swatch";
-  swatch.style.setProperty("--swatch", color);
-  swatch.setAttribute("aria-hidden", "true");
-  item.append(swatch, lang === "vi" ? vi : zh);
-  byId("palette").append(item);
-}
-
 const form = byId("form");
 const fields = form.elements;
-const chatLabel = lang === "vi" ? "Zalo ID" : "LINE ID";
-byId("chatLabel").textContent = chatLabel;
-fields.country.value = lang === "vi" ? "+84" : "+886";
+const chatDrafts = { zh: "", vi: "" };
+const chatLabel = () => lang === "vi" ? "Zalo ID" : "LINE ID";
+const defaultCountry = () => lang === "vi" ? "+84" : "+886";
+let confirmedAttendance;
+fields.country.value = defaultCountry();
+
+function renderLanguage() {
+  document.documentElement.lang = lang === "vi" ? "vi" : "zh-Hant";
+  document.querySelectorAll(".languages a").forEach((link) => {
+    if (link.id === lang) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  document.querySelectorAll("[data-t]").forEach((element) => {
+    element.textContent = msg(element.dataset.t);
+  });
+  document.querySelectorAll("[data-aria]").forEach((element) => {
+    element.setAttribute("aria-label", msg(element.dataset.aria));
+  });
+  byId("chatLabel").textContent = chatLabel();
+  byId("chatHint").textContent = msg("chatSwitch");
+  byId("palette").replaceChildren(...colors.map(([color, zh, vi]) => {
+    const item = document.createElement("li");
+    const swatch = document.createElement("span");
+    swatch.className = "swatch";
+    swatch.style.setProperty("--swatch", color);
+    swatch.setAttribute("aria-hidden", "true");
+    item.append(swatch, lang === "vi" ? vi : zh);
+    return item;
+  }));
+  if (confirmedAttendance !== undefined) renderThanks(confirmedAttendance);
+  syncForm();
+}
+
+function switchLanguage(next) {
+  if (next === lang) return;
+  const updateCountry = !fields.number.value && fields.country.value === defaultCountry();
+  chatDrafts[lang] = fields.chat.value;
+  lang = next;
+  if (updateCountry) fields.country.value = defaultCountry();
+  fields.chat.value = chatDrafts[lang];
+  byId("chatHint").hidden = !Object.values(chatDrafts).some(Boolean) && byId("receipt").hidden;
+  if (!byId("receipt").hidden) {
+    byId("receipt").hidden = true;
+    byId("answers").replaceChildren();
+    form.hidden = false;
+  }
+  renderLanguage();
+}
+
+document.querySelectorAll(".languages a").forEach((link) => {
+  const url = new URL(location.href);
+  url.searchParams.set("lang", link.id);
+  link.href = url.href;
+  link.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (lang === link.id) return;
+    const nextUrl = new URL(location.href);
+    nextUrl.searchParams.set("lang", link.id);
+    history.pushState(null, "", nextUrl);
+    switchLanguage(link.id);
+  });
+});
+window.addEventListener("popstate", () => {
+  switchLanguage(new URL(location.href).searchParams.get("lang") === "vi" ? "vi" : "zh");
+});
+
+function renderThanks(attending) {
+  byId("responseThanks").textContent = msg(attending ? "attendingThanks" : "decliningThanks");
+}
+
+renderLanguage();
 
 function showTime() {
   let seconds = Math.max(0, Math.floor((checkIn - Date.now()) / 1000));
@@ -275,10 +324,16 @@ function showTime() {
 showTime();
 if (Date.now() < checkIn) setInterval(showTime, 1000);
 
-function syncForm() {
+function syncForm(pointerSelection = false) {
   const attending = fields.attendance.value === "yes";
   const children = Number(fields.children.value);
-  byId("party").disabled = byId("party").hidden = !attending;
+  const party = byId("party");
+  const reveal = attending && party.hidden;
+  party.disabled = party.hidden = !attending;
+  if (reveal && matchMedia("(pointer: coarse)").matches &&
+      pointerSelection && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    party.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 160, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+  }
   fields.adults.setCustomValidity(attending && fields.adults.value !== "" &&
     Number(fields.adults.value) + children < 1 ? msg("partyError") : "");
   fields.number.setCustomValidity(fields.number.value &&
@@ -287,8 +342,10 @@ function syncForm() {
     field.setCustomValidity(field.value && !field.value.trim() ? msg("required") : "");
   }
 }
-form.addEventListener("input", syncForm);
-form.addEventListener("change", syncForm);
+form.addEventListener("input", () => syncForm());
+form.addEventListener("click", (event) => {
+  if (event.target.name === "attendance") syncForm(event.detail > 0);
+});
 syncForm();
 
 form.addEventListener("submit", (event) => {
@@ -301,7 +358,7 @@ form.addEventListener("submit", (event) => {
   const answers = [
     [msg("name"), data.get("guestName")], [msg("side"), msg(data.get("side"))],
     [msg("phone"), data.get("country") + " " + data.get("number")],
-    [chatLabel, data.get("chat")], [msg("attendance"), msg(data.get("attendance"))]
+    [chatLabel(), data.get("chat")], [msg("attendance"), msg(data.get("attendance"))]
   ];
   if (data.get("attendance") === "no") answers.push([msg("adults"), "0"]);
   for (const key of ["adults", "children", "access", "message"]) {
@@ -382,7 +439,9 @@ byId("send").addEventListener("click", () => {
   byId("receipt").hidden = true;
   byId("answers").replaceChildren();
   form.reset();
-  byId("responseThanks").textContent = msg(attending ? "attendingThanks" : "decliningThanks");
+  chatDrafts.zh = chatDrafts.vi = "";
+  confirmedAttendance = attending;
+  renderThanks(attending);
   byId("submitted").hidden = false;
   byId("submitted").focus();
 });

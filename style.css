@@ -10,3 +10,45 @@
 @media(max-width:660px){.hero{grid-template-columns:minmax(0,1fr)}.hero h1 br{display:initial}.hero h1{font-size:clamp(2.7rem,11vw,4.7rem)}.wordmark{font-size:1.05rem}.nav{gap:.35rem}.languages{font-size:.8rem}}
 
 .review-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.travel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem 1.25rem;
+  padding: 1rem 0;
+}
+.travel h3 { margin: .25rem 0; }
+.travel address { font-style: normal; }
+.travel a { margin: 0; }
+.languages a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.choices label {
+  min-height: 44px;
+  padding: .55rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  cursor: pointer;
+}
+.choices label:has(input:checked) {
+  background: var(--sage);
+  border-color: #637659;
+}
+.choices label:has(input:focus-visible) {
+  outline: 2px solid #805f32;
+  outline-offset: 3px;
+}
+.chat-hint { display: block; margin-top: .3rem; font-weight: 400; }
+@media (hover: none) {
+  .button:hover { background: var(--mocha); color: #fffaf2; }
+  .button.outline:hover { background: transparent; color: var(--mocha); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: transform 120ms cubic-bezier(.23, 1, .32, 1); }
+  .button:active:not(:focus-visible) { transform: scale(.97); }
+}

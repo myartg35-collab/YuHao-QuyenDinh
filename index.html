@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yu Hao &amp; Quyển Đình | 15.05.2027">
+<meta property="og:description" content="婚禮邀請 · Thiệp mời lễ cưới · The Chapel at Saigon">
+<meta property="og:image" content="https://myartg35-collab.github.io/YuHao-QuyenDinh/cover-desktop.jpg">
+<meta property="og:image:alt" content="Yu Hao &amp; Quyển Đình">
+<meta name="twitter:card" content="summary_large_image">
 <title>Yu Hao &amp; Quyển Đình</title>
 <link rel="stylesheet" href="style.css">
 <script src="rsvp.js" defer></script>
@@ -22,7 +28,7 @@
 <p class="hero-date">15.05.2027 <span aria-hidden="true">·</span> <span data-t="city">胡志明市</span></p>
 <a class="button" href="#rsvp" data-t="navReply">出席回覆</a>
 </div>
-<figure><img src="cover.jpg" alt="Yu Hao &amp; Quyển Đình" fetchpriority="high"></figure>
+<figure><img src="cover-desktop.jpg" srcset="cover-mobile.jpg 840w, cover-desktop.jpg 1920w" sizes="(max-width: 660px) 100vw, (max-width: 1440px) 57vw, 821px" alt="Yu Hao &amp; Quyển Đình" fetchpriority="high"></figure>
 </section>
 <div class="wrap">
 <section id="details" class="section">
@@ -32,9 +38,10 @@
 <article><time datetime="2027-05-15T19:00:00+07:00">19:00</time><h3 data-t="ceremony"></h3></article>
 </div>
 <p class="time-note" data-t="localTime"></p>
+<div class="travel"><div><p class="eyebrow" data-t="travel">婚禮場地</p><h3>The Chapel at Saigon</h3><address>Sunwah Pearl Plaza, 90 Nguyễn Hữu Cảnh, Thạnh Mỹ Tây, Hồ Chí Minh</address></div><a class="outline button" href="https://maps.app.goo.gl/jBtTZw3aC1Cjb6Kv8" target="_blank" rel="noopener noreferrer" data-t="map"></a></div>
 <div id="countdown" class="countdown" hidden><h3 data-t="countTitle"></h3><div class="count-cards">
 <div><b id="days">0</b><span data-t="day"></span></div><div><b id="hours">00</b><span data-t="hour"></span></div><div><b id="minutes">00</b><span data-t="minute"></span></div><div><b id="seconds">00</b><span data-t="second"></span></div></div></div>
-<details class="travel"><summary data-t="travel"></summary><a class="outline button" href="https://maps.app.goo.gl/jBtTZw3aC1Cjb6Kv8" target="_blank" rel="noopener noreferrer" data-t="map"></a></details>
+
 </section>
 <section class="section attire" id="attire">
 <div class="section-intro"><h2 data-t="attire"></h2><p data-t="attireCopy"></p></div>
@@ -57,7 +64,7 @@
 <option value="brideColleague" data-t="brideColleague"></option>
 </select></label>
 <label><span data-t="phone"></span><span class="phone"><input name="country" type="tel" autocomplete="tel-country-code" aria-label="國碼" data-aria="country" required pattern="\+[1-9][0-9]{0,2}" maxlength="4"><input name="number" type="tel" autocomplete="tel-national" aria-label="電話號碼" data-aria="number" pattern="[0-9 \(\)\-]{5,20}" required maxlength="20"></span></label>
-<label><span id="chatLabel"></span><input name="chat" maxlength="100" required></label>
+<label><span id="chatLabel"></span><input name="chat" maxlength="100" required aria-describedby="chatHint"><span class="hint chat-hint" id="chatHint" hidden></span></label>
 </div>
 <fieldset class="attendance"><legend data-t="attendance"></legend><div class="choices">
 <label><input type="radio" name="attendance" value="yes" required><span data-t="yes"></span></label>
