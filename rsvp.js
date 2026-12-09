@@ -16,7 +16,7 @@ const translations = {
     "Thành phố Hồ Chí Minh"
   ],
   "intro": [
-    "誠摯邀請你和我們一起慶祝。",
+    "誠摯邀請妳和我們一起慶祝",
     "Thân mời bạn đến chung vui cùng chúng mình."
   ],
   "checkIn": [
@@ -68,8 +68,8 @@ const translations = {
     "Nếu thích, bạn có thể phối đồ với một trong những tông màu dưới đây để ảnh chụp chung thêm hài hòa. Đây chỉ là gợi ý thôi, bạn cứ mặc gì thấy thoải mái và đến chung vui nhé!"
   ],
   "deadline": [
-    "請於 2027 年 4 月 10 日 23:59 前回覆（胡志明市時間）。每組由一位代表填寫。",
-    "Vui lòng phản hồi trước khi hết ngày 10/04/2027 theo giờ Thành phố Hồ Chí Minh. Mỗi nhóm cử một người đại diện điền thông tin."
+    "回覆截止日期：2027/4/10。",
+    "Hạn phản hồi: 10/4/2027."
   ],
   "preview": [
     "回覆將送至 Google 表單，供新人安排婚禮。",
@@ -214,6 +214,10 @@ const translations = {
   "chatSwitch": [
     "語言已切換，請確認這個聯絡帳號。",
     "Đã đổi ngôn ngữ. Vui lòng kiểm tra tài khoản liên hệ này."
+  ],
+  "eventDate": [
+    "2027/5/15",
+    "15/5/2027"
   ]
 };
 let lang = new URL(location.href).searchParams.get("lang") === "vi" ? "vi" : "zh";

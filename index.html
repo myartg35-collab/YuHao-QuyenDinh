@@ -13,12 +13,16 @@
 <title>Yu Hao &amp; Quyển Đình</title>
 <link rel="stylesheet" href="style.css?v=6491d02">
 <style>
+.event-date { margin-top: .7rem; }
 @media (max-width: 660px) {
+  .count-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .count-cards > div { flex-direction: column; justify-content: center; padding-inline: .2rem; }
+  .count-cards b { padding-right: 0; margin-right: 0; border-right: 0; }
   .travel { justify-content: center; text-align: center; }
   .travel > div { flex: 0 0 100%; }
 }
 </style>
-<script src="rsvp.js?v=6491d02" defer></script>
+<script src="rsvp.js?v=dates-1" defer></script>
 </head>
 <body>
 <header class="top"><nav class="nav">
@@ -31,19 +35,18 @@
 <div class="hero-copy">
 <p class="eyebrow" data-t="invite">婚禮邀請</p>
 <h1 id="couple">Yu Hao <i>&amp;</i><br>Quyển Đình</h1>
-<p class="hero-date">15.05.2027 <span aria-hidden="true">·</span> <span data-t="city">胡志明市</span></p>
+<p class="hero-date"><time datetime="2027-05-15" data-t="eventDate">2027/5/15</time> <span aria-hidden="true">·</span> <span data-t="city">胡志明市</span></p>
 <a class="button" href="#rsvp" data-t="navReply">出席回覆</a>
 </div>
 <figure><img src="cover-desktop.jpg" srcset="cover-mobile.jpg 840w, cover-desktop.jpg 1920w" sizes="(max-width: 660px) 100vw, (max-width: 1440px) 57vw, 821px" alt="Yu Hao &amp; Quyển Đình" fetchpriority="high"></figure>
 </section>
 <div class="wrap">
 <section id="details" class="section">
-<div class="section-intro"><p class="eyebrow"><time datetime="2027-05-15">15 / 05 / 2027</time></p><h2 data-t="navDetails">婚禮資訊</h2><p data-t="intro"></p></div>
+<div class="section-intro"><h2 data-t="navDetails">婚禮資訊</h2><p data-t="intro">誠摯邀請妳和我們一起慶祝</p><p class="eyebrow event-date"><time datetime="2027-05-15" data-t="eventDate">2027/5/15</time></p></div>
 <div class="schedule">
 <article><time datetime="2027-05-15T18:00:00+07:00">18:00</time><h3 data-t="checkIn"></h3></article>
 <article><time datetime="2027-05-15T19:00:00+07:00">19:00</time><h3 data-t="ceremony"></h3></article>
 </div>
-<p class="time-note" data-t="localTime"></p>
 <div class="travel"><div><p class="eyebrow" data-t="travel">婚禮場地</p><h3>The Chapel at Saigon</h3><address>Sunwah Pearl Plaza, 90 Nguyễn Hữu Cảnh, Thạnh Mỹ Tây, Hồ Chí Minh</address></div>
 <iframe title="Google Maps — The Chapel at Saigon" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.3055620092796!2d106.71827839999999!3d10.787892699999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175295544d39769%3A0x77610f7476912d38!2sThe%20Chapel%20at%20Saigon%20-%20Wedding%20Venue!5e0!3m2!1szh-TW!2s!4v1796824599194!5m2!1szh-TW!2s" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" style="width:100%;flex:0 0 100%;height:clamp(15rem,40vw,22rem);border:1px solid var(--line);border-radius:.35rem"></iframe>
 <a class="outline button" href="https://maps.app.goo.gl/jBtTZw3aC1Cjb6Kv8" target="_blank" rel="noopener noreferrer" data-t="map"></a></div>
