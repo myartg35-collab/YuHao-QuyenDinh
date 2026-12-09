@@ -1,0 +1,103 @@
+const portraitScene = document.querySelector(".portrait-scene");
+const portraitStage = portraitScene.querySelector(".portrait-stage");
+const portraitCopy = portraitStage.querySelector(".hero-copy");
+const scrollMotion = matchMedia("(prefers-reduced-motion: no-preference)");
+const clampProgress = (value) => Math.max(0, Math.min(1, value));
+function easePhase(progress, start, end) {
+  const phase = clampProgress((progress - start) / (end - start));
+  return phase * phase * (3 - 2 * phase);
+}
+
+const transitionGroups = [
+  { anchor: "#details .section-intro", end: ".travel", title: "#details .section-intro h2",
+    content: "#details .section-intro p, #details .schedule" },
+  { anchor: ".travel", end: ".travel", title: ".venue-title", content: ".travel > :not(.venue-title)" },
+  { anchor: "#attire", title: "#attire h2", content: "#attire .attire-sentence, #attire .palette" },
+  { anchor: "#countdown", title: "#countdownTitle", content: "#countdown .count-cards" },
+].map(({ anchor, end, title, content }) => ({
+  anchor: document.querySelector(anchor),
+  end: end && document.querySelector(end),
+  title: [document.querySelector(title)],
+  content: [...document.querySelectorAll(content)],
+}));
+
+for (const { title, content } of transitionGroups) {
+  for (const part of [...title, ...content]) part.dataset.scrollPart = "";
+}
+
+function paintSectionPart(parts, phase, exit) {
+  const opacity = phase * phase * (1 - exit);
+  const offset = 18 * (1 - phase) - 14 * exit;
+  for (const part of parts) {
+    part.style.setProperty("--section-opacity", opacity.toFixed(3));
+    part.style.setProperty("--section-offset", offset.toFixed(2) + "px");
+  }
+}
+
+function paintSections() {
+  const height = window.innerHeight;
+  for (const { anchor, end, title, content } of transitionGroups) {
+    if (anchor.hidden) continue;
+    const top = anchor.getBoundingClientRect().top / height;
+    const endRect = end?.getBoundingClientRect();
+    const edge = end === anchor ? endRect.bottom : endRect?.top;
+    const exit = endRect ? easePhase(1 - edge / height, .86, 1.02) : 0;
+    paintSectionPart(title, clampProgress((.94 - top) / .20), exit);
+    paintSectionPart(content, clampProgress((.82 - top) / .22), exit);
+  }
+}
+
+let portraitFrame = 0;
+
+function paintPortrait() {
+  portraitFrame = 0;
+  if (!scrollMotion.matches) {
+    portraitStage.removeAttribute("style");
+    portraitCopy.inert = false;
+    return;
+  }
+  const distance = portraitScene.offsetHeight - portraitStage.offsetHeight;
+  const scroll = -portraitScene.getBoundingClientRect().top;
+  const entryDistance = distance * 100 / 165;
+  const progress = distance > 0 ? clampProgress(scroll / entryDistance) : 1;
+  const exit = distance > 0 ? (scroll - entryDistance) / (distance - entryDistance) : 0;
+  const copyExit = easePhase(exit, 0, .39);
+  const frameExit = easePhase(exit, .13, .53);
+  const subtitleExit = easePhase(exit, .27, .66);
+  const titleExit = easePhase(exit, .36, .75);
+  const photoExit = easePhase(exit, .76, 1);
+  const titleRise = easePhase(progress, .08, .69);
+  const titleOpacity = easePhase(progress, .08, .32);
+  const subtitleRise = easePhase(progress, .16, .74);
+  const subtitleOpacity = easePhase(progress, .16, .40);
+  const frame = easePhase(progress, .25, .55);
+  const copy = easePhase(progress, .64, .95);
+  portraitStage.style.setProperty("--title-rise", titleRise);
+  portraitStage.style.setProperty("--title-opacity", titleOpacity * (1 - titleExit));
+  portraitStage.style.setProperty("--subtitle-rise", subtitleRise);
+  portraitStage.style.setProperty("--subtitle-opacity", subtitleOpacity * (1 - subtitleExit));
+  portraitStage.style.setProperty("--title-exit-offset", (64 * titleExit) + "px");
+  portraitStage.style.setProperty("--subtitle-exit-offset", (64 * subtitleExit) + "px");
+  portraitStage.style.setProperty("--photo-opacity", 1 - photoExit);
+  portraitStage.style.setProperty("--frame-opacity", frame * (1 - frameExit));
+  portraitStage.style.setProperty("--frame-offset", (32 * (1 - frame) - 50 * frameExit) + "px");
+  portraitStage.style.setProperty("--copy-opacity", copy * (1 - copyExit));
+  portraitStage.style.setProperty("--copy-offset", (36 * (1 - copy) - 52 * copyExit) + "px");
+  portraitCopy.inert = copy * (1 - copyExit) < .55;
+  paintSections();
+  document.documentElement.classList.toggle("portrait-revealed", scroll >= distance + 72);
+}
+
+function queuePortrait() {
+  if (!portraitFrame) portraitFrame = requestAnimationFrame(paintPortrait);
+}
+
+function configurePortrait() {
+  document.documentElement.classList.toggle("portrait-motion", scrollMotion.matches);
+  paintPortrait();
+}
+
+configurePortrait();
+scrollMotion.addEventListener("change", configurePortrait);
+window.addEventListener("scroll", queuePortrait, { passive: true });
+window.addEventListener("resize", queuePortrait);

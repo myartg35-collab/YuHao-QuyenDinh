@@ -1,0 +1,155 @@
+@font-face {
+  font-family: "Wedding Title TC";
+  src: url("cover-title-tc.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Wedding Title VI";
+  src: url("cover-title-vi.woff2") format("woff2");
+  font-display: swap;
+}
+.portrait-scene { --stage-height: max(28rem, calc(100svh - 4.2rem)); }
+.portrait-stage.hero-portrait {
+  position: relative;
+  min-height: var(--stage-height);
+  opacity: var(--photo-opacity, 1);
+}
+.portrait-stage.hero-portrait::after { content: none; }
+.portrait-stage.hero-portrait > .portrait-plane {
+  --photo-height: max(var(--stage-height), 150vw);
+  position: absolute;
+  inset: auto;
+  left: calc((100% - var(--photo-height) * 2 / 3) / 2);
+  top: calc((var(--stage-height) - var(--photo-height)) * .24);
+  width: calc(var(--photo-height) * 2 / 3);
+  height: var(--photo-height);
+  z-index: auto;
+}
+.portrait-plane img {
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.portrait-plane .portrait-cutout {
+  z-index: 2;
+  clip-path: polygon(
+    9% 100%, 9% 73%, 11% 61%, 9.4% 54%, 10.8% 45%, 11.7% 42%,
+    16% 40%, 20.8% 38.4%, 24.5% 36.6%, 27% 35%, 26.7% 32%,
+    25.3% 29%, 25.5% 26.5%, 25.8% 24%, 27.3% 22.5%, 29% 21.4%,
+    31% 19.8%, 34.8% 18.4%, 36.5% 17.9%, 39.8% 18.6%, 42.7% 19.2%,
+    44.8% 20.9%, 45.5% 22.5%, 45.1% 24%, 46% 26.8%, 47.8% 27.8%,
+    47.8% 28.7%, 46.6% 29.4%, 46.2% 32%, 44.5% 34.5%, 43% 37%,
+    47% 38.4%, 52.8% 39.7%, 56.7% 41.4%, 58.5% 45%, 60% 48%,
+    61.6% 45%, 64.3% 42%, 66% 40.5%, 67% 38.6%, 63% 38.9%,
+    61% 38.4%, 60% 37%, 60.5% 35.3%, 59.1% 34.1%, 59.5% 33.2%,
+    60.5% 32.3%, 61.3% 30.6%, 62.2% 29%, 64.5% 27.8%, 67.4% 26.5%,
+    68.9% 26%, 69.4% 23.9%, 70.3% 22%, 71.6% 20.7%, 74.8% 20%,
+    76.8% 20.6%, 79.1% 23%, 80.6% 25.4%, 81.2% 27.6%, 82.2% 27.8%,
+    83.4% 29%, 84.6% 29.6%, 85% 31.7%, 84.3% 34%, 83% 35.7%,
+    80.5% 37%, 78.2% 38%, 78% 40%, 80.5% 41.2%, 83.5% 42.5%,
+    85% 46%, 87% 52%, 88% 62%, 85% 71%, 84% 100%
+  );
+}
+.portrait-type {
+  --bridge-rise: 44svh;
+  --title-ink: .58;
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  z-index: 1;
+  text-align: center;
+  width: max-content;
+  color: var(--mocha);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.portrait-type-zh {
+  font: 900 clamp(3rem, 23vw, 10rem)/.95 "Wedding Title TC", "Noto Sans TC", sans-serif;
+  letter-spacing: .035em;
+  opacity: calc(var(--title-opacity, 1) * var(--title-ink));
+  transform: translateY(calc((1 - var(--title-rise, 1)) * var(--bridge-rise) - var(--title-exit-offset, 0px)));
+}
+.portrait-type-vi {
+  margin-top: .12em;
+  font: 400 clamp(2.1rem, 15.2vw, 7rem)/1 "Wedding Title VI", Impact, sans-serif;
+  letter-spacing: .075em;
+  opacity: calc(var(--subtitle-opacity, 1) * var(--title-ink));
+  transform: translateY(calc((1 - var(--subtitle-rise, 1)) * var(--bridge-rise) - var(--subtitle-exit-offset, 0px)));
+}
+.portrait-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(transparent 45%, #21140e9c 79%, #21140ee0);
+  opacity: var(--copy-opacity, 1);
+  pointer-events: none;
+}
+.portrait-stage .hero-copy {
+  position: relative;
+  z-index: 4;
+  opacity: var(--copy-opacity, 1);
+  transform: translateY(var(--copy-offset, 0px));
+}
+@media (max-width: 660px) {
+  .portrait-stage.hero-portrait > .portrait-plane { top: 0; }
+  .portrait-type { --bridge-rise: 35svh; top: 7%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-motion .portrait-scene {
+    --stage-height: max(28rem, 100svh);
+    min-height: calc(var(--stage-height) + 165svh);
+  }
+  .portrait-motion .portrait-stage { position: sticky; top: 0; }
+  .portrait-motion .top { position: fixed; inset: 0 0 auto; }
+  .portrait-motion:not(.portrait-revealed) .top { visibility: hidden; }
+}
+@font-face {
+  font-family: "Wedding Caption";
+  src: url("cover-caption-chen-subset.woff2") format("woff2");
+  font-display: swap;
+}
+.portrait-stage { --print-inset: clamp(.55rem, 1.7vw, 1.3rem); }
+.portrait-frame {
+  position: absolute;
+  z-index: 4;
+  inset: var(--print-inset);
+  display: grid;
+  align-content: end;
+  border: clamp(.38rem, .95vw, .8rem) solid #fffaf1;
+  border-bottom: 0;
+  box-shadow: 0 3px 18px #35241945;
+  opacity: var(--frame-opacity, 1);
+  transform: translateY(var(--frame-offset, 0px));
+  pointer-events: none;
+}
+.portrait-frame-caption {
+  display: grid;
+  place-items: center;
+  min-height: 4rem;
+  margin: 0;
+  padding: .5rem .75rem;
+  background-color: #fffaf1;
+  color: var(--mocha);
+  text-align: center;
+  text-wrap: balance;
+  font: 400 clamp(1rem, 3.7vw, 1.45rem)/1.35 "Wedding Caption", "KaiTi", serif;
+}
+.portrait-stage.hero-portrait .hero-copy {
+  z-index: 5;
+  padding-bottom: max(5.9rem, 11svh);
+}
+@media (max-height: 560px) {
+  .portrait-stage.hero-portrait .hero-copy { padding-top: 5rem; }
+}
+
+
+.portrait-motion [data-scroll-part] {
+  opacity: var(--section-opacity, 1);
+  translate: 0 var(--section-offset, 0px);
+}
+.portrait-motion [data-scroll-part]:focus-within {
+  opacity: 1;
+  translate: none;
+}
