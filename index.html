@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Yu Hao &amp; Quyển Đình | 15.05.2027">
 <meta property="og:description" content="婚禮邀請 · Thiệp mời lễ cưới · The Chapel at Saigon">
-<meta property="og:image" content="https://myartg35-collab.github.io/YuHao-QuyenDinh/cover-desktop.jpg">
+<meta property="og:image" content="https://myartg35-collab.github.io/YuHao-QuyenDinh/cover-0409-desktop.jpg">
 <meta property="og:image:alt" content="Yu Hao &amp; Quyển Đình">
 <meta name="twitter:card" content="summary_large_image">
 <title>Yu Hao &amp; Quyển Đình</title>
@@ -31,6 +31,56 @@
   .travel { justify-content: center; text-align: center; }
   .travel > div { flex: 0 0 100%; }
 }
+
+.hero.hero-portrait {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: none;
+  min-height: calc(100svh - 4.2rem);
+  overflow: hidden;
+  background: #39291f;
+}
+.hero-portrait > figure {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  aspect-ratio: auto;
+  z-index: -2;
+}
+.hero-portrait img { object-position: center 24%; }
+.hero-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 34%, #20120d1a 48%, #20120dbb 78%, #20120de8 100%);
+}
+.hero-portrait .hero-copy {
+  align-content: end;
+  justify-items: center;
+  text-align: center;
+  color: #fff8ea;
+  background: none;
+  padding: clamp(10rem, 34svh, 20rem) 1rem clamp(2.35rem, 7svh, 5rem);
+}
+.hero-portrait .eyebrow { color: inherit; }
+.hero-portrait h1 {
+  font-size: clamp(3.5rem, 6.4vw, 6.6rem);
+  margin: .22em 0 .24em;
+  text-shadow: 0 2px 20px #150b0870;
+}
+.hero-portrait h1 i, .hero-portrait .hero-date span[aria-hidden] { color: #f4d6a5; }
+.hero-portrait h1 br { display: none; }
+.hero-portrait .hero-date { margin-bottom: 1.15rem; }
+.hero-portrait .button { background: #fff4e0; border-color: #fff4e0; color: #452d22; }
+.hero-portrait .button:hover { background: #f2debd; }
+@media (max-width: 660px) {
+  .hero-portrait img { object-position: center; }
+  .hero-portrait h1 { font-size: clamp(2.7rem, 12vw, 4.6rem); }
+  .hero-portrait h1 br { display: initial; }
+}
 </style>
 <script src="rsvp.js?v=sections-1" defer></script>
 </head>
@@ -41,14 +91,14 @@
 <div class="languages" aria-label="Language"><a id="zh" lang="zh-Hant" href="?lang=zh">繁中</a><a id="vi" lang="vi" href="?lang=vi">Tiếng Việt</a></div>
 </nav></header>
 <main id="home">
-<section class="hero" aria-labelledby="couple">
+<section class="hero hero-portrait" aria-labelledby="couple">
 <div class="hero-copy">
 <p class="eyebrow" data-t="invite">婚禮邀請</p>
-<h1 id="couple">Yu Hao <i>&amp;</i><br>Quyển Đình</h1>
+<h1 id="couple">Yu Hao <i>&amp;</i><br> Quyển Đình</h1>
 <p class="hero-date"><time datetime="2027-05-15" data-t="eventDate">2027/5/15</time> <span aria-hidden="true">·</span> <span data-t="city">胡志明市</span></p>
 <a class="button" href="#rsvp" data-t="navReply">出席回覆</a>
 </div>
-<figure><img src="cover-desktop.jpg" srcset="cover-mobile.jpg 840w, cover-desktop.jpg 1920w" sizes="(max-width: 660px) 100vw, (max-width: 1440px) 57vw, 821px" alt="Yu Hao &amp; Quyển Đình" fetchpriority="high"></figure>
+<figure><img src="cover-0409-desktop.jpg" srcset="cover-0409-mobile.jpg 900w, cover-0409-desktop.jpg 1800w" sizes="100vw" alt="Yu Hao &amp; Quyển Đình" fetchpriority="high"></figure>
 </section>
 <div class="wrap">
 <section id="details" class="section">
@@ -107,4 +157,3 @@
 <footer>Yu Hao <i>&amp;</i> Quyển Đình</footer>
 </body>
 </html>
-
