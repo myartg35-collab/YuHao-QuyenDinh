@@ -15,6 +15,13 @@
 <style>
 .event-date { margin-top: .7rem; }
 .schedule { margin-bottom: 1.5rem; }
+.travel > .venue-title { flex: 0 0 100%; text-align: center; margin: .35rem 0 .7rem; }
+.attire-sentence + .attire-sentence { margin-top: .45rem; }
+.attire-sentence { text-wrap: pretty; }
+.attire-sentence:empty { display: none; }
+.attire:has(+ .countdown:not([hidden])) { padding-bottom: 0; }
+.countdown.section { margin: 0; padding: clamp(2rem, 6vw, 4rem) 0; }
+.countdown-title { font-weight: 600; }
 @media (max-width: 660px) {
   .count-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .count-cards > div { flex-direction: column; justify-content: center; padding-inline: .2rem; }
@@ -23,7 +30,7 @@
   .travel > div { flex: 0 0 100%; }
 }
 </style>
-<script src="rsvp.js?v=dates-1" defer></script>
+<script src="rsvp.js?v=sections-1" defer></script>
 </head>
 <body>
 <header class="top"><nav class="nav">
@@ -48,17 +55,16 @@
 <article><time datetime="2027-05-15T18:00:00+07:00">18:00</time><h3 data-t="checkIn"></h3></article>
 <article><time datetime="2027-05-15T19:00:00+07:00">19:00</time><h3 data-t="ceremony"></h3></article>
 </div>
-<div class="travel"><div><p class="eyebrow" data-t="travel">婚禮場地</p><h3>The Chapel at Saigon</h3><address>Sunwah Pearl Plaza, 90 Nguyễn Hữu Cảnh, Thạnh Mỹ Tây, Hồ Chí Minh</address></div>
+<div class="travel"><h2 class="venue-title" data-t="travel">婚禮場地</h2><div><h3>The Chapel at Saigon</h3><address>Sunwah Pearl Plaza, 90 Nguyễn Hữu Cảnh, Thạnh Mỹ Tây, Hồ Chí Minh</address></div>
 <iframe title="Google Maps — The Chapel at Saigon" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.3055620092796!2d106.71827839999999!3d10.787892699999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175295544d39769%3A0x77610f7476912d38!2sThe%20Chapel%20at%20Saigon%20-%20Wedding%20Venue!5e0!3m2!1szh-TW!2s!4v1796824599194!5m2!1szh-TW!2s" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" style="width:100%;flex:0 0 100%;height:clamp(15rem,40vw,22rem);border:1px solid var(--line);border-radius:.35rem"></iframe>
 <a class="outline button" href="https://maps.app.goo.gl/jBtTZw3aC1Cjb6Kv8" target="_blank" rel="noopener noreferrer" data-t="map"></a></div>
-<div id="countdown" class="countdown" hidden><h3 data-t="countTitle"></h3><div class="count-cards">
-<div><b id="days">0</b><span data-t="day"></span></div><div><b id="hours">00</b><span data-t="hour"></span></div><div><b id="minutes">00</b><span data-t="minute"></span></div><div><b id="seconds">00</b><span data-t="second"></span></div></div></div>
-
 </section>
 <section class="section attire" id="attire">
-<div class="section-intro"><h2 data-t="attire"></h2><p data-t="attireCopy"></p></div>
+<div class="section-intro"><h2 data-t="attire"></h2><p class="attire-sentence" data-t="attireFirst"></p><p class="attire-sentence" data-t="attireSecond"></p><p class="attire-sentence" data-t="attireThird"></p></div>
 <ul class="palette" id="palette"></ul>
 </section>
+<section id="countdown" class="section countdown" aria-labelledby="countdownTitle" hidden><p id="countdownTitle" class="countdown-title" data-t="countTitle"></p><div class="count-cards">
+<div><b id="days">0</b><span data-t="day"></span></div><div><b id="hours">00</b><span data-t="hour"></span></div><div><b id="minutes">00</b><span data-t="minute"></span></div><div><b id="seconds">00</b><span data-t="second"></span></div></div></section>
 </div>
 <section class="reply" id="rsvp"><div class="wrap section">
 <div class="section-intro"><h2 data-t="navReply"></h2><p data-t="deadline"></p></div>

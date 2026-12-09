@@ -32,8 +32,8 @@ const translations = {
     "Giờ địa phương tại Thành phố Hồ Chí Minh (UTC+7)"
   ],
   "countTitle": [
-    "距離開放報到",
-    "Đếm ngược đến giờ đón khách"
+    "跨國親友大集合倒數中，還剩下...",
+    "Đếm ngược đến ngày bạn bè và gia đình từ khắp nơi hội tụ, còn..."
   ],
   "day": [
     "天",
@@ -62,10 +62,6 @@ const translations = {
   "attire": [
     "服裝色系",
     "Dress code tham dự tiệc"
-  ],
-  "attireCopy": [
-    "如果你願意，歡迎選一個喜歡的色系搭配。合照時，這些色彩會讓畫面更和諧。穿得自在、開心來就好！",
-    "Nếu thích, bạn có thể phối đồ với một trong những tông màu dưới đây để ảnh chụp chung thêm hài hòa. Đây chỉ là gợi ý thôi, bạn cứ mặc gì thấy thoải mái và đến chung vui nhé!"
   ],
   "deadline": [
     "回覆截止日期：2027/4/10。",
@@ -218,6 +214,18 @@ const translations = {
   "eventDate": [
     "2027/5/15",
     "15/5/2027"
+  ],
+  "attireFirst": [
+    "如果你願意，歡迎選一個喜歡的色系搭配。",
+    "Nếu thích, bạn có thể phối đồ với một trong những tông màu dưới đây để ảnh chụp chung thêm hài hòa."
+  ],
+  "attireSecond": [
+    "合照時，這些色彩會讓畫面更和諧。",
+    "Đây chỉ là gợi ý thôi, bạn cứ mặc gì thấy thoải mái và đến chung vui nhé!"
+  ],
+  "attireThird": [
+    "穿得自在、開心來就好！",
+    ""
   ]
 };
 let lang = new URL(location.href).searchParams.get("lang") === "vi" ? "vi" : "zh";
