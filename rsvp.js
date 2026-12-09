@@ -156,8 +156,8 @@ const translations = {
     "Vui lòng nhập ít nhất một người lớn hoặc một trẻ em."
   ],
   "phoneError": [
-    "請輸入有效的電話號碼。",
-    "Vui lòng nhập số điện thoại hợp lệ."
+    "請輸入有效的電話號碼，可使用數字、空格、括號或連字號。",
+    "Vui lòng nhập số điện thoại hợp lệ. Có thể dùng chữ số, khoảng trắng, dấu ngoặc hoặc dấu gạch ngang."
   ],
   "required": [
     "請填寫此欄。",
@@ -226,6 +226,42 @@ const translations = {
   "attireThird": [
     "穿得自在、開心來就好！",
     ""
+  ],
+  "nameMissing": [
+    "請填寫姓名。",
+    "Vui lòng nhập họ tên."
+  ],
+  "sideMissing": [
+    "請選擇親友分類。",
+    "Vui lòng chọn bạn là khách mời của bên nào."
+  ],
+  "countryError": [
+    "請輸入有效的國碼，例如 +886 或 +84。",
+    "Vui lòng nhập mã quốc gia hợp lệ, ví dụ +84 hoặc +886."
+  ],
+  "phoneMissing": [
+    "請填寫電話號碼。",
+    "Vui lòng nhập số điện thoại."
+  ],
+  "lineMissing": [
+    "請填寫 LINE ID。",
+    "Vui lòng nhập LINE ID."
+  ],
+  "zaloMissing": [
+    "請填寫 Zalo ID。",
+    "Vui lòng nhập Zalo ID."
+  ],
+  "attendanceMissing": [
+    "請選擇是否出席。",
+    "Vui lòng chọn bạn có tham dự hay không."
+  ],
+  "adultsMissing": [
+    "請填寫成人人數。",
+    "Vui lòng nhập số người lớn."
+  ],
+  "countError": [
+    "請輸入 0 至 999 的整數。",
+    "Vui lòng nhập một số nguyên từ 0 đến 999."
   ]
 };
 let lang = new URL(location.href).searchParams.get("lang") === "vi" ? "vi" : "zh";
@@ -247,6 +283,52 @@ const chatLabel = () => lang === "vi" ? "Zalo ID" : "LINE ID";
 const defaultCountry = () => lang === "vi" ? "+84" : "+886";
 let confirmedAttendance;
 fields.country.value = defaultCountry();
+
+form.noValidate = true;
+let validationStarted = false;
+const phone = form.querySelector(".phone");
+const attendance = form.querySelector(".choices");
+const validationGroups = [
+  [[fields.guestName], fields.guestName, () => "nameMissing"],
+  [[fields.side], fields.side, () => "sideMissing"],
+  [[fields.country, fields.number], phone, (field) => {
+    if (field === fields.country) return "countryError";
+    return field.validity.valueMissing ? "phoneMissing" : "phoneError";
+  }],
+  [[fields.chat], byId("chatHint"), () => lang === "vi" ? "zaloMissing" : "lineMissing"],
+  [Array.from(fields.attendance), attendance, () => "attendanceMissing"],
+  [[fields.adults], fields.adults, (field) => {
+    if (field.validity.valueMissing) return "adultsMissing";
+    return field.validity.customError ? "partyError" : "countError";
+  }],
+  [[fields.children], fields.children, () => "countError"]
+].map(([controls, anchor, errorKey]) => {
+  const error = document.createElement(anchor.matches("div") ? "p" : "span");
+  error.className = "field-error";
+  error.id = "error-" + controls[0].name;
+  error.hidden = true;
+  anchor.after(error);
+  return { controls, error, errorKey, descriptions: controls.map((field) => field.getAttribute("aria-describedby")) };
+});
+
+function renderErrors() {
+  let firstInvalid;
+  for (const { controls, error, errorKey, descriptions } of validationGroups) {
+    const invalid = controls.find((field) => validationStarted && field.willValidate && !field.validity.valid);
+    error.hidden = !invalid;
+    error.textContent = invalid ? msg(errorKey(invalid)) : "";
+    controls.forEach((field, index) => {
+      const invalidField = invalid && field.willValidate && !field.validity.valid;
+      if (invalidField) field.setAttribute("aria-invalid", "true");
+      else field.removeAttribute("aria-invalid");
+      const description = [descriptions[index], invalidField && error.id].filter(Boolean).join(" ");
+      if (description) field.setAttribute("aria-describedby", description);
+      else field.removeAttribute("aria-describedby");
+    });
+    firstInvalid ??= invalid;
+  }
+  return firstInvalid;
+}
 
 function renderLanguage() {
   document.documentElement.lang = lang === "vi" ? "vi" : "zh-Hant";
@@ -273,6 +355,7 @@ function renderLanguage() {
   }));
   if (confirmedAttendance !== undefined) renderThanks(confirmedAttendance);
   syncForm();
+  renderErrors();
 }
 
 function switchLanguage(next) {
@@ -354,7 +437,10 @@ function syncForm(pointerSelection = false) {
     field.setCustomValidity(field.value && !field.value.trim() ? msg("required") : "");
   }
 }
-form.addEventListener("input", () => syncForm());
+form.addEventListener("input", () => {
+  syncForm();
+  if (validationStarted) renderErrors();
+});
 form.addEventListener("click", (event) => {
   if (event.target.name === "attendance") syncForm(event.detail > 0);
 });
@@ -364,6 +450,13 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   if (Date.now() >= cutoff) {
     showTime();
+    return;
+  }
+  validationStarted = true;
+  syncForm();
+  const invalid = renderErrors();
+  if (invalid) {
+    invalid.focus();
     return;
   }
   const data = new FormData(form);
@@ -451,6 +544,8 @@ byId("send").addEventListener("click", () => {
   byId("receipt").hidden = true;
   byId("answers").replaceChildren();
   form.reset();
+  validationStarted = false;
+  renderErrors();
   chatDrafts.zh = chatDrafts.vi = "";
   confirmedAttendance = attending;
   renderThanks(attending);
