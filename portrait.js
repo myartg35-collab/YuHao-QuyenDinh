@@ -2,6 +2,7 @@ const portraitScene = document.querySelector(".portrait-scene");
 const portraitStage = portraitScene.querySelector(".portrait-stage");
 const portraitCopy = portraitStage.querySelector(".hero-copy");
 const scrollMotion = matchMedia("(prefers-reduced-motion: no-preference)");
+const holdUnits = parseFloat(getComputedStyle(portraitScene).getPropertyValue("--portrait-hold-svh")) || 0;
 const clampProgress = (value) => Math.max(0, Math.min(1, value));
 function easePhase(progress, start, end) {
   const phase = clampProgress((progress - start) / (end - start));
@@ -58,9 +59,13 @@ function paintPortrait() {
   }
   const distance = portraitScene.offsetHeight - portraitStage.offsetHeight;
   const scroll = -portraitScene.getBoundingClientRect().top;
-  const entryDistance = distance * 100 / 165;
-  const progress = distance > 0 ? clampProgress(scroll / entryDistance) : 1;
-  const exit = distance > 0 ? (scroll - entryDistance) / (distance - entryDistance) : 0;
+  // Keep the original 100:65 entry and exit distances; add a separate hold.
+  const unit = distance / (100 + holdUnits + 65);
+  const entryDistance = unit * 100;
+  const exitStart = unit * (100 + holdUnits);
+  const exitDistance = unit * 65;
+  const progress = entryDistance > 0 ? clampProgress(scroll / entryDistance) : 1;
+  const exit = exitDistance > 0 ? (scroll - exitStart) / exitDistance : 0;
   const copyExit = easePhase(exit, 0, .39);
   const frameExit = easePhase(exit, .13, .53);
   const subtitleExit = easePhase(exit, .27, .66);
