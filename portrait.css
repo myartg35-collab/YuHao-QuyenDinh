@@ -9,7 +9,10 @@
   src: url("cover-title-vi.woff2") format("woff2");
   font-display: swap;
 }
-.portrait-scene { --stage-height: max(28rem, calc(100svh - 4.2rem)); }
+.portrait-scene {
+  --stage-height: max(28rem, calc(100svh - 4.2rem));
+  --portrait-hold-svh: 55;
+}
 .portrait-stage.hero-portrait {
   position: relative;
   min-height: var(--stage-height);
@@ -99,7 +102,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .portrait-motion .portrait-scene {
     --stage-height: max(28rem, 100svh);
-    min-height: calc(var(--stage-height) + 165svh);
+    min-height: calc(var(--stage-height) + 165svh + var(--portrait-hold-svh) * 1svh);
   }
   .portrait-motion .portrait-stage { position: sticky; top: 0; }
   .portrait-motion .top { position: fixed; inset: 0 0 auto; }
