@@ -52,3 +52,7 @@
   .button { transition: transform 120ms cubic-bezier(.23, 1, .32, 1); }
   .button:active:not(:focus-visible) { transform: scale(.97); }
 }
+
+#submitted {
+  text-align: center;
+}
