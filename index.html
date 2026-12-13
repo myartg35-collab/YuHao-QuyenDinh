@@ -21,7 +21,6 @@
 .attire-sentence:empty { display: none; }
 .travel { border-block-end: 0; }
 .travel h3 { margin-bottom: .75rem; }
-.attire:has(+ .countdown:not([hidden])) { padding-bottom: clamp(1.5rem, 4vw, 2.5rem); }
 .countdown.section { margin: 0; border-top: 1px solid var(--line); padding: clamp(2rem, 6vw, 4rem) 0; }
 .countdown-title { font-weight: 600; }
 @media (max-width: 660px) {
@@ -102,7 +101,7 @@
 }
 </style>
 <script src="rsvp.js?v=1.2.13" defer></script>
-<link rel="stylesheet" href="portrait.css?v=1.2.22">
+<link rel="stylesheet" href="portrait.css?v=1.2.23">
 <script src="portrait.js?v=1.2.22" defer></script>
 </head>
 <body>
@@ -152,6 +151,8 @@
 <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
 <tr><td>31</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
 </div>
+<section id="countdown" class="section countdown" aria-labelledby="countdownTitle" hidden><p id="countdownTitle" class="countdown-title" data-t="countTitle"></p><div class="count-cards">
+<div><b id="days">0</b><span data-t="day"></span></div><div><b id="hours">00</b><span data-t="hour"></span></div><div><b id="minutes">00</b><span data-t="minute"></span></div><div><b id="seconds">00</b><span data-t="second"></span></div></div></section>
 </div>
 </div></section></div></div>
 <div class="wedding-page-track" data-scroll-page data-venue-page><div class="wedding-page-viewport">
@@ -172,8 +173,7 @@
 <div class="section-intro"><h2 data-t="attire"></h2><p class="attire-sentence" data-t="attireFirst"></p><p class="attire-sentence" data-t="attireSecond"></p><p class="attire-sentence" data-t="attireThird"></p></div>
 <ul class="palette" id="palette"></ul>
 </section>
-<section id="countdown" class="section countdown" aria-labelledby="countdownTitle" hidden><p id="countdownTitle" class="countdown-title" data-t="countTitle"></p><div class="count-cards">
-<div><b id="days">0</b><span data-t="day"></span></div><div><b id="hours">00</b><span data-t="hour"></span></div><div><b id="minutes">00</b><span data-t="minute"></span></div><div><b id="seconds">00</b><span data-t="second"></span></div></div></section>
+
 </div></div></div></div>
 </div>
 <section class="reply" id="rsvp"><div class="wrap section">

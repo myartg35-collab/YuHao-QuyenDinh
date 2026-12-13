@@ -192,7 +192,7 @@
 }
 .wedding-attire-info > .section { padding-block: 0; }
 .wedding-attire-info > .attire { border-top: 0; }
-.wedding-page-attire .countdown.section { padding-block: clamp(1rem, 3svh, 2rem) 0; }
+
 @media (max-width: 660px) {
   .wedding-page-details .schedule time { font-size: 2rem; }
   .wedding-page-details .travel { gap: .6rem; }
@@ -369,7 +369,7 @@
     opacity: var(--page-text-opacity, 0);
   }
   .portrait-motion .wedding-venue-info > .venue-map,
-  .portrait-motion .wedding-attire-info :is(.palette, .countdown) {
+  .portrait-motion .wedding-attire-info .palette {
     opacity: var(--page-detail-opacity, 0);
     translate: 0 var(--page-detail-offset, 24px);
   }
@@ -441,8 +441,18 @@
   .portrait-motion .wedding-event-times {
     opacity: var(--calendar-times-opacity, 0);
   }
-  .portrait-motion .wedding-calendar-frame {
+  .portrait-motion .wedding-calendar :is(.wedding-calendar-frame, .countdown) {
     opacity: var(--calendar-grid-opacity, 0);
     translate: 0 var(--calendar-grid-offset, 24px);
   }
+}
+
+.wedding-calendar .countdown.section {
+  width: min(100%, 22rem);
+  margin: 1.1rem auto 0;
+  padding: .85rem 0 .2rem;
+}
+.wedding-calendar .countdown-title {
+  font-size: clamp(.83rem, 3.2vw, 1rem);
+  text-wrap: balance;
 }
