@@ -36,9 +36,9 @@ function paintSections() {
     const duration = height * scrollPace;
     const phase = scroll / duration;
     const entrance = easePhase(phase, 0, .18);
-    const hold = calendar ? .44 : venue ? .12 : 0;
+    const hold = calendar || venue ? .44 : 0;
     const exit = easePhase((scroll - overflow) / duration, .34 + hold, .56 + hold);
-    const offset = Math.max(0, Math.min(overflow, scroll - duration * (calendar ? .72 : venue ? .40 : .22)));
+    const offset = Math.max(0, Math.min(overflow, scroll - duration * (calendar || venue ? .72 : .22)));
     const opacity = entrance * (1 - exit);
     viewport.style.setProperty("--section-opacity", opacity.toFixed(3));
     if (calendar) {
@@ -56,7 +56,12 @@ function paintSections() {
     }
     if (venue) {
       const reveal = easePhase(phase, .21, .39);
+      const text = easePhase(phase, .41, .53);
+      const map = easePhase(phase, .55, .71);
       viewport.style.setProperty("--venue-opacity", reveal.toFixed(3));
+      viewport.style.setProperty("--venue-text-opacity", text.toFixed(3));
+      viewport.style.setProperty("--venue-map-opacity", map.toFixed(3));
+      viewport.style.setProperty("--venue-map-offset", (24 * (1 - map)).toFixed(1) + "px");
     }
     viewport.style.setProperty("--page-offset", -offset + "px");
     viewport.toggleAttribute("data-visible", opacity > .1);
