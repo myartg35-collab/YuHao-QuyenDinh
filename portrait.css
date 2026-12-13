@@ -337,7 +337,7 @@
   display: block;
   width: auto;
   height: clamp(5.3rem, 14svh, 8.1rem);
-  margin: calc(clamp(1rem, 3svh, 1.75rem) + 1.45rem) auto 0;
+  margin: calc(clamp(1rem, 3svh, 1.75rem) + .9rem + 30px) auto 0;
 }
 .wedding-venue-name {
   margin: 0;
@@ -352,7 +352,7 @@
   font: 600 clamp(1.35rem, 5vw, 1.85rem)/1.1 var(--serif);
 }
 .wedding-venue-info address {
-  margin: 1.1rem 0 clamp(1.8rem, 5svh, 2.9rem);
+  margin: 1.65rem 0 clamp(1.8rem, 5svh, 2.9rem);
   font-size: .9rem;
   font-style: normal;
 }
