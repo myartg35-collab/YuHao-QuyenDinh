@@ -9,15 +9,34 @@ function easePhase(progress, start, end) {
   return phase * phase * (3 - 2 * phase);
 }
 
-const scrollPages = document.querySelectorAll("[data-scroll-page]");
+const scrollPages = Array.from(document.querySelectorAll("[data-scroll-page]"), (track) => ({
+  track,
+  viewport: track.querySelector(".wedding-page-viewport"),
+  content: track.querySelector(".wedding-page"),
+  height: 0,
+  overflow: 0,
+}));
+
+function measureScrollPages() {
+  for (const page of scrollPages) {
+    page.height = page.viewport.clientHeight;
+    page.overflow = Math.max(0, page.content.offsetHeight - page.height);
+    page.track.style.setProperty("--page-overflow", page.overflow + "px");
+  }
+  queuePortrait();
+}
 
 function paintSections() {
-  const height = window.innerHeight;
-  for (const page of scrollPages) {
-    const { top, bottom } = page.getBoundingClientRect();
-    const entrance = easePhase(1 - top / height, .02, .22);
-    const exit = easePhase(1 - bottom / height, .79, 1);
-    page.style.setProperty("--section-opacity", (entrance * (1 - exit)).toFixed(3));
+  for (const { track, viewport, height, overflow } of scrollPages) {
+    if (!height) continue;
+    const scroll = -track.getBoundingClientRect().top;
+    const entrance = easePhase(scroll / height, 0, .18);
+    const exit = easePhase((scroll - overflow) / height, .34, .56);
+    const offset = Math.max(0, Math.min(overflow, scroll - height * .22));
+    const opacity = entrance * (1 - exit);
+    viewport.style.setProperty("--section-opacity", opacity.toFixed(3));
+    viewport.style.setProperty("--page-offset", -offset + "px");
+    viewport.toggleAttribute("data-visible", opacity > .1);
   }
 }
 
@@ -106,7 +125,13 @@ portraitTitleObserver.observe(polaroidFrame);
 for (const title of portraitTitles) portraitTitleObserver.observe(title);
 fitPortraitTitles();
 
+const scrollPageObserver = new ResizeObserver(measureScrollPages);
+for (const { viewport, content } of scrollPages) {
+  scrollPageObserver.observe(viewport);
+  scrollPageObserver.observe(content);
+}
 configurePortrait();
+measureScrollPages();
 scrollMotion.addEventListener("change", configurePortrait);
 window.addEventListener("scroll", queuePortrait, { passive: true });
 window.addEventListener("resize", queuePortrait);

@@ -148,12 +148,7 @@
 }
 
 
-.portrait-motion [data-scroll-page] {
-  opacity: var(--section-opacity, 1);
-}
-.portrait-motion [data-scroll-page]:focus-within {
-  opacity: 1;
-}
+
 
 @font-face {
   font-family: "Wedding Caption VI";
@@ -180,7 +175,7 @@
   align-content: center;
   padding-block: clamp(3.5rem, 9svh, 5rem) 2rem;
 }
-.wedding-page + .wedding-page { border-top: 1px solid var(--line); }
+.wedding-page-track + .wedding-page-track .wedding-page { border-top: 1px solid var(--line); }
 .wedding-page > .section { padding-block: 0; }
 .wedding-page .section-intro { margin-bottom: 1rem; }
 .wedding-page-details .schedule { margin-bottom: 1rem; }
@@ -201,4 +196,37 @@
   .wedding-page-details .travel { gap: .6rem; }
   .wedding-page-details .travel h3 { margin-bottom: .45rem; }
   .wedding-page .venue-map { height: clamp(7.5rem, 21svh, 11rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-motion .wedding-pages,
+  .portrait-motion .wedding-page-track + .wedding-page-track {
+    margin-top: -100svh;
+  }
+  .portrait-motion .wedding-pages {
+    pointer-events: none;
+  }
+  .portrait-motion .wedding-page-track {
+    min-height: calc(156svh + var(--page-overflow, 0px));
+  }
+  .portrait-motion .wedding-page-viewport {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+    opacity: var(--section-opacity, 0);
+  }
+  .portrait-motion .wedding-page-viewport[data-visible],
+  .portrait-motion .wedding-page-viewport:focus-within {
+    pointer-events: auto;
+  }
+  .portrait-motion .wedding-page-viewport:focus-within {
+    opacity: 1;
+  }
+  .portrait-motion .wedding-page {
+    translate: 0 var(--page-offset, 0px);
+  }
+  .portrait-motion #details {
+    scroll-margin-top: -16svh;
+  }
 }
