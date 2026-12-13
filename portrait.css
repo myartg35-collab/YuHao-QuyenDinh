@@ -190,7 +190,8 @@
   border: 1px solid var(--line);
   border-radius: .35rem;
 }
-.wedding-page-attire > .attire { border-top: 0; }
+.wedding-attire-info > .section { padding-block: 0; }
+.wedding-attire-info > .attire { border-top: 0; }
 .wedding-page-attire .countdown.section { padding-block: clamp(1rem, 3svh, 2rem) 0; }
 @media (max-width: 660px) {
   .wedding-page-details .schedule time { font-size: 2rem; }
@@ -375,7 +376,20 @@
     translate: none;
   }
 }
-.wedding-page-attire { width: min(52rem, calc(100% - 2rem)); margin-inline: auto; }
+.wedding-page-attire {
+  align-content: start;
+  padding: var(--wedding-card-top) var(--wedding-card-gutter) 1rem;
+  background: #dce3d6 url("wedding-attire.webp") center center / cover no-repeat;
+}
+.wedding-attire-info {
+  width: min(100%, calc(var(--wedding-card-scene-width) - 2 * var(--wedding-card-gutter)));
+  justify-self: center;
+  padding: .75rem clamp(.8rem, 4vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: #fffbf3df;
+}
+.wedding-attire-info .section-intro h2 { margin: .35rem 0 1.4rem; }
 
 .wedding-calendar-content {
   justify-self: stretch;
