@@ -56,3 +56,36 @@
 #submitted {
   text-align: center;
 }
+
+.submission-check {
+  display: block;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: 0 auto .85rem;
+  color: #355343;
+}
+.submission-check circle { fill: var(--sage); }
+.submission-check path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #submitted:not([hidden]) .submission-check {
+    animation: submission-check-appear 240ms ease-out both;
+  }
+  #submitted:not([hidden]) .submission-check path {
+    stroke-dasharray: 1;
+    animation: submission-check-draw 320ms 90ms ease-out both;
+  }
+}
+@keyframes submission-check-appear {
+  from { opacity: 0; transform: scale(.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes submission-check-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
