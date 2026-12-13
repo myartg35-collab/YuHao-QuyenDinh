@@ -43,9 +43,7 @@ function paintSections() {
     viewport.style.setProperty("--section-opacity", opacity.toFixed(3));
     if (calendar) {
       const reveal = easePhase(phase, .21, .36);
-      const entryTime = easePhase(phase, .40, .55);
       viewport.style.setProperty("--calendar-opacity", reveal.toFixed(3));
-      viewport.style.setProperty("--entry-time-opacity", entryTime.toFixed(3));
     }
     if (venue) {
       const reveal = easePhase(phase, .21, .39);

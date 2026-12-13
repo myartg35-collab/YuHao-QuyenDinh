@@ -1,4 +1,7 @@
 const translations = {
+  "weddingDateLabel": ["婚禮日期", "Ngày cưới"],
+  "weddingDateFull": ["2027/05/15", "15/05/2027"],
+  "weddingWeekday": ["星期六", "Thứ Bảy"],
   "calendarMonth": ["五月","Tháng 5"],
   "calendarYear": ["2027年","2027"],
   "calendarEntry": ["開放入場","Đón khách"],

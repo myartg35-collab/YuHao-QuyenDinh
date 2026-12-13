@@ -236,7 +236,7 @@
   width: min(100%, 34rem);
   margin-inline: auto;
   align-content: start;
-  padding: calc(max(5rem, 10svh) + .5rem) 1rem 1rem;
+  padding: calc(max(5rem, 10svh) + .5rem) 0 1rem;
   background: #d5d8e3 url("wedding-calendar.webp") center top / cover no-repeat;
   color: var(--mocha);
   text-align: center;
@@ -254,7 +254,7 @@
   border: 1px solid var(--line);
   padding: .18rem .58rem .32rem;
 }
-.wedding-calendar h2 {
+.wedding-calendar-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -338,40 +338,45 @@
 }
 .wedding-page-attire { width: min(52rem, calc(100% - 2rem)); margin-inline: auto; }
 
-@font-face {
-  font-family: "Wedding Entry TC";
-  src: url("wedding-entry-zh.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Wedding Entry VI";
-  src: url("wedding-entry-vi.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
 .wedding-calendar-content {
-  justify-self: center;
-  width: min(100%, 20rem);
+  justify-self: stretch;
+  width: 100%;
 }
-.wedding-calendar-content .wedding-calendar { width: 100%; }
-.wedding-entry-time {
-  margin-top: .55rem;
-  padding-inline-end: .2rem;
-  text-align: right;
-  color: #fff;
-  font: 700 clamp(1.75rem, 8.2vw, 2.75rem)/1.15 "Wedding Entry TC", cursive;
-  text-shadow: 0 1px 3px #39291f, 0 2px 7px #39291f;
+.wedding-calendar-content .wedding-calendar {
+  width: 100%;
+  padding: .75rem clamp(.8rem, 4vw, 1.4rem);
 }
-.wedding-entry-time:lang(vi) { font-family: "Wedding Entry VI", cursive; }
+.wedding-date { margin-bottom: .55rem; }
+.wedding-date h2 {
+  margin-bottom: .22rem;
+  font-size: clamp(1.2rem, 4.5vw, 1.5rem);
+}
+.wedding-date p {
+  font-size: clamp(.85rem, 3.5vw, 1rem);
+  font-variant-numeric: tabular-nums;
+}
+.wedding-date span { margin-inline-start: .3rem; }
+.wedding-calendar-content .wedding-calendar-frame {
+  width: min(100%, 22rem);
+  margin-inline: auto;
+}
+.wedding-event-times {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem clamp(.8rem, 4vw, 1.5rem);
+  margin-top: .6rem;
+  font-size: clamp(.8rem, 3.2vw, .95rem);
+}
+.wedding-event-times time {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 @media (prefers-reduced-motion: no-preference) {
   .portrait-motion .wedding-page-track[data-calendar-page] {
     min-height: calc(100svh + 86svh * var(--wedding-scroll-pace) + var(--page-overflow, 0px));
   }
   .portrait-motion .wedding-calendar {
     opacity: var(--calendar-opacity, 0);
-  }
-  .portrait-motion .wedding-entry-time {
-    opacity: var(--entry-time-opacity, 0);
   }
 }
