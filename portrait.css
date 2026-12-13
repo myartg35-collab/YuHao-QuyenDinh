@@ -291,13 +291,26 @@
   padding: 0;
 }
 .wedding-calendar-day {
+  position: relative;
   display: inline-grid;
-  width: 1.32rem;
-  height: 1.12rem;
+  width: 1.85rem;
+  height: 1.58rem;
   place-items: center;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
+  vertical-align: middle;
+  color: #fff;
   font-weight: 600;
+}
+.wedding-calendar-day svg {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 1.85rem;
+  height: 1.85rem;
+  transform: translate(-50%, -50%);
+  fill: #984652;
+}
+.wedding-calendar-day span {
+  position: relative;
+  translate: 0 -.06rem;
 }
 .wedding-page-venue {
   align-content: center;
@@ -347,7 +360,7 @@
   padding: .75rem clamp(.8rem, 4vw, 1.4rem);
 }
 .wedding-date { margin-bottom: .16rem; }
-.wedding-date h2 { margin: .35rem 0 .7rem; }
+.wedding-date h2 { margin: .35rem 0 1.4rem; }
 .wedding-date p {
   font-size: clamp(.85rem, 3.5vw, 1rem);
   font-variant-numeric: tabular-nums;
@@ -362,7 +375,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: .25rem clamp(.8rem, 4vw, 1.5rem);
-  margin: 0 0 .8rem;
+  margin: 0 0 1.6rem;
   font-size: clamp(.8rem, 3.2vw, .95rem);
 }
 .wedding-event-times time {
