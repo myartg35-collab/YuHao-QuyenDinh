@@ -14,6 +14,7 @@ const scrollPages = Array.from(document.querySelectorAll("[data-scroll-page]"), 
   track,
   calendar: track.hasAttribute("data-calendar-page"),
   venue: track.hasAttribute("data-venue-page"),
+  attire: track.hasAttribute("data-attire-page"),
   viewport: track.querySelector(".wedding-page-viewport"),
   content: track.querySelector(".wedding-page"),
   height: 0,
@@ -30,15 +31,16 @@ function measureScrollPages() {
 }
 
 function paintSections() {
-  for (const { track, viewport, height, overflow, calendar, venue } of scrollPages) {
+  for (const { track, viewport, height, overflow, calendar, venue, attire } of scrollPages) {
     if (!height) continue;
     const scroll = -track.getBoundingClientRect().top;
     const duration = height * scrollPace;
     const phase = scroll / duration;
     const entrance = easePhase(phase, 0, .18);
-    const hold = calendar || venue ? .44 : 0;
+    const staged = calendar || venue || attire;
+    const hold = staged ? .44 : 0;
     const exit = easePhase((scroll - overflow) / duration, .34 + hold, .56 + hold);
-    const offset = Math.max(0, Math.min(overflow, scroll - duration * (calendar || venue ? .72 : .22)));
+    const offset = Math.max(0, Math.min(overflow, scroll - duration * (staged ? .72 : .22)));
     const opacity = entrance * (1 - exit);
     viewport.style.setProperty("--section-opacity", opacity.toFixed(3));
     if (calendar) {
@@ -54,14 +56,14 @@ function paintSections() {
       viewport.style.setProperty("--calendar-grid-opacity", grid.toFixed(3));
       viewport.style.setProperty("--calendar-grid-offset", (24 * (1 - grid)).toFixed(1) + "px");
     }
-    if (venue) {
+    if (venue || attire) {
       const reveal = easePhase(phase, .21, .39);
       const text = easePhase(phase, .41, .53);
-      const map = easePhase(phase, .55, .71);
-      viewport.style.setProperty("--venue-opacity", reveal.toFixed(3));
-      viewport.style.setProperty("--venue-text-opacity", text.toFixed(3));
-      viewport.style.setProperty("--venue-map-opacity", map.toFixed(3));
-      viewport.style.setProperty("--venue-map-offset", (24 * (1 - map)).toFixed(1) + "px");
+      const detail = easePhase(phase, .55, .71);
+      viewport.style.setProperty("--page-card-opacity", reveal.toFixed(3));
+      viewport.style.setProperty("--page-text-opacity", text.toFixed(3));
+      viewport.style.setProperty("--page-detail-opacity", detail.toFixed(3));
+      viewport.style.setProperty("--page-detail-offset", (24 * (1 - detail)).toFixed(1) + "px");
     }
     viewport.style.setProperty("--page-offset", -offset + "px");
     viewport.toggleAttribute("data-visible", opacity > .1);
