@@ -167,3 +167,9 @@
   font-family: "Wedding Caption VI", cursive;
   font-weight: 500;
 }
+
+.portrait-title-text {
+  display: inline-block;
+  transform: scale(var(--portrait-title-scale, 1));
+  transform-origin: center;
+}

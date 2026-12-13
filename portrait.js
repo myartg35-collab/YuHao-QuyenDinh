@@ -102,6 +102,24 @@ function configurePortrait() {
   paintPortrait();
 }
 
+const polaroidFrame = portraitStage.querySelector(".portrait-frame");
+const portraitTitles = portraitStage.querySelectorAll(".portrait-title-text");
+
+function fitPortraitTitles() {
+  // The frame's client width excludes both side borders.
+  const availableWidth = polaroidFrame.clientWidth - 2;
+  for (const title of portraitTitles) {
+    if (availableWidth > 0 && title.offsetWidth > 0) {
+      title.style.setProperty("--portrait-title-scale", availableWidth / title.offsetWidth);
+    }
+  }
+}
+
+const portraitTitleObserver = new ResizeObserver(fitPortraitTitles);
+portraitTitleObserver.observe(polaroidFrame);
+for (const title of portraitTitles) portraitTitleObserver.observe(title);
+fitPortraitTitles();
+
 configurePortrait();
 scrollMotion.addEventListener("change", configurePortrait);
 window.addEventListener("scroll", queuePortrait, { passive: true });
