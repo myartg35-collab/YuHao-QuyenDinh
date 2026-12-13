@@ -9,42 +9,15 @@ function easePhase(progress, start, end) {
   return phase * phase * (3 - 2 * phase);
 }
 
-const transitionGroups = [
-  { anchor: "#details .section-intro", end: ".travel", title: "#details .section-intro h2",
-    content: "#details .section-intro p, #details .schedule" },
-  { anchor: ".travel", end: ".travel", title: ".venue-title", content: ".travel > :not(.venue-title)" },
-  { anchor: "#attire", title: "#attire h2", content: "#attire .attire-sentence, #attire .palette" },
-  { anchor: "#countdown", title: "#countdownTitle", content: "#countdown .count-cards" },
-].map(({ anchor, end, title, content }) => ({
-  anchor: document.querySelector(anchor),
-  end: end && document.querySelector(end),
-  title: [document.querySelector(title)],
-  content: [...document.querySelectorAll(content)],
-}));
-
-for (const { title, content } of transitionGroups) {
-  for (const part of [...title, ...content]) part.dataset.scrollPart = "";
-}
-
-function paintSectionPart(parts, phase, exit) {
-  const opacity = phase * phase * (1 - exit);
-  const offset = 18 * (1 - phase) - 14 * exit;
-  for (const part of parts) {
-    part.style.setProperty("--section-opacity", opacity.toFixed(3));
-    part.style.setProperty("--section-offset", offset.toFixed(2) + "px");
-  }
-}
+const scrollPages = document.querySelectorAll("[data-scroll-page]");
 
 function paintSections() {
   const height = window.innerHeight;
-  for (const { anchor, end, title, content } of transitionGroups) {
-    if (anchor.hidden) continue;
-    const top = anchor.getBoundingClientRect().top / height;
-    const endRect = end?.getBoundingClientRect();
-    const edge = end === anchor ? endRect.bottom : endRect?.top;
-    const exit = endRect ? easePhase(1 - edge / height, .86, 1.02) : 0;
-    paintSectionPart(title, clampProgress((.94 - top) / .20), exit);
-    paintSectionPart(content, clampProgress((.82 - top) / .22), exit);
+  for (const page of scrollPages) {
+    const { top, bottom } = page.getBoundingClientRect();
+    const entrance = easePhase(1 - top / height, .05, .33);
+    const exit = easePhase(1 - bottom / height, .76, .98);
+    page.style.setProperty("--section-opacity", (entrance * (1 - exit)).toFixed(3));
   }
 }
 

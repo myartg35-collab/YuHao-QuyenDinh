@@ -148,13 +148,11 @@
 }
 
 
-.portrait-motion [data-scroll-part] {
+.portrait-motion [data-scroll-page] {
   opacity: var(--section-opacity, 1);
-  translate: 0 var(--section-offset, 0px);
 }
-.portrait-motion [data-scroll-part]:focus-within {
+.portrait-motion [data-scroll-page]:focus-within {
   opacity: 1;
-  translate: none;
 }
 
 @font-face {
