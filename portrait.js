@@ -46,7 +46,8 @@ function paintSections() {
     const phase = scroll / duration;
     const entrance = easePhase(phase, 0, .18);
     const staged = calendar || venue || attire;
-    const hold = staged ? .44 : 0;
+    // Hold the fully revealed date for twice its former .06 phase, and venue/attire for twice .07.
+    const hold = calendar ? .50 : staged ? .51 : 0;
     const exit = easePhase((scroll - overflow) / duration, .34 + hold, .56 + hold);
     const offset = Math.max(0, Math.min(overflow, scroll - duration * (staged ? .72 : .22)));
     const opacity = entrance * (1 - exit);

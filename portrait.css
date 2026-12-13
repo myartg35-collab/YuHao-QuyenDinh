@@ -360,7 +360,7 @@
 .wedding-page-venue .venue-map { height: clamp(9rem, 30svh, 17rem); }
 @media (prefers-reduced-motion: no-preference) {
   .portrait-motion .wedding-page-track:is([data-venue-page], [data-attire-page]) {
-    min-height: calc(100svh + 100svh * var(--wedding-scroll-pace) + var(--page-overflow, 0px));
+    min-height: calc(100svh + 107svh * var(--wedding-scroll-pace) + var(--page-overflow, 0px));
   }
   .portrait-motion :is(.wedding-venue-content, .wedding-attire-info) { opacity: var(--page-card-opacity, 0); }
   .portrait-motion .wedding-venue-content:focus-within { opacity: 1; }
@@ -427,7 +427,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .portrait-motion .wedding-page-track[data-calendar-page] {
-    min-height: calc(100svh + 100svh * var(--wedding-scroll-pace) + var(--page-overflow, 0px));
+    min-height: calc(100svh + 106svh * var(--wedding-scroll-pace) + var(--page-overflow, 0px));
   }
   .portrait-motion .wedding-calendar {
     opacity: var(--calendar-card-opacity, 0);
