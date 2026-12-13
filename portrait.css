@@ -232,11 +232,15 @@
   }
 }
 
+.wedding-pages {
+  --wedding-card-scene-width: 34rem;
+  --wedding-card-gutter: clamp(.75rem, 3vw, 1rem);
+}
 .wedding-page-details {
-  width: min(100%, 34rem);
+  width: min(100%, var(--wedding-card-scene-width));
   margin-inline: auto;
   align-content: start;
-  padding: calc(max(5rem, 10svh) + .5rem) clamp(.75rem, 3vw, 1rem) 1rem;
+  padding: calc(max(5rem, 10svh) + .5rem) var(--wedding-card-gutter) 1rem;
   background: #d5d8e3 url("wedding-calendar.webp") center top / cover no-repeat;
   color: var(--mocha);
   text-align: center;
@@ -314,15 +318,16 @@
 }
 .wedding-page-venue {
   align-content: center;
-  padding: clamp(3rem, 8svh, 4.5rem) .75rem;
+  padding: clamp(3rem, 8svh, 4.5rem) var(--wedding-card-gutter);
   text-align: center;
   background: #eee5db url("wedding-le-clair-hq.webp") center center / cover no-repeat;
 }
 .wedding-venue-info {
-  width: min(100%, 37rem);
+  width: min(100%, calc(var(--wedding-card-scene-width) - 2 * var(--wedding-card-gutter)));
   justify-self: center;
-  padding: clamp(1.05rem, 3svh, 1.5rem) clamp(.9rem, 4vw, 1.65rem);
-  border-radius: .45rem;
+  padding: .75rem clamp(.8rem, 4vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
   background: #fffbf3d9;
 }
 .wedding-venue-logo {
@@ -331,13 +336,17 @@
   height: clamp(5.3rem, 14svh, 8.1rem);
   margin: 0 auto clamp(.8rem, 2.2svh, 1.35rem);
 }
-.wedding-venue-info h2 {
+.wedding-venue-name {
   margin: 0;
   text-wrap: balance;
   font-size: clamp(1.35rem, 4.6vw, 2rem);
 }
+.wedding-venue-address-label {
+  margin: clamp(.7rem, 2svh, 1.1rem) 0 .25rem;
+  font-weight: 600;
+}
 .wedding-venue-info address {
-  margin: clamp(.7rem, 2svh, 1.1rem) 0 clamp(.9rem, 2.5svh, 1.45rem);
+  margin: 0 0 clamp(.9rem, 2.5svh, 1.45rem);
   font-size: .9rem;
   font-style: normal;
 }
@@ -360,7 +369,8 @@
   padding: .75rem clamp(.8rem, 4vw, 1.4rem);
 }
 .wedding-date { margin-bottom: .16rem; }
-.wedding-date h2 { margin: .35rem 0 1.4rem; }
+.wedding-date h2,
+.wedding-venue-info h2 { margin: .35rem 0 1.4rem; }
 .wedding-date p {
   font-size: clamp(.85rem, 3.5vw, 1rem);
   font-variant-numeric: tabular-nums;
