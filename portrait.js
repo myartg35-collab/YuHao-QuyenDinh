@@ -48,9 +48,9 @@ function paintSections() {
       const times = easePhase(phase, .48, .56);
       const grid = easePhase(phase, .57, .72);
       viewport.style.setProperty("--calendar-card-opacity", card.toFixed(3));
-      viewport.style.setProperty("--calendar-heading-clip", (100 * (1 - heading)).toFixed(1) + "%");
-      viewport.style.setProperty("--calendar-date-clip", (100 * (1 - date)).toFixed(1) + "%");
-      viewport.style.setProperty("--calendar-times-clip", (100 * (1 - times)).toFixed(1) + "%");
+      viewport.style.setProperty("--calendar-heading-opacity", heading.toFixed(3));
+      viewport.style.setProperty("--calendar-date-opacity", date.toFixed(3));
+      viewport.style.setProperty("--calendar-times-opacity", times.toFixed(3));
       viewport.style.setProperty("--calendar-grid-opacity", grid.toFixed(3));
       viewport.style.setProperty("--calendar-grid-offset", (24 * (1 - grid)).toFixed(1) + "px");
     }

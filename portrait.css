@@ -406,13 +406,13 @@
     opacity: var(--calendar-card-opacity, 0);
   }
   .portrait-motion .wedding-date h2 {
-    clip-path: inset(0 0 var(--calendar-heading-clip, 100%) 0);
+    opacity: var(--calendar-heading-opacity, 0);
   }
   .portrait-motion .wedding-date p {
-    clip-path: inset(0 0 var(--calendar-date-clip, 100%) 0);
+    opacity: var(--calendar-date-opacity, 0);
   }
   .portrait-motion .wedding-event-times {
-    clip-path: inset(0 0 var(--calendar-times-clip, 100%) 0);
+    opacity: var(--calendar-times-opacity, 0);
   }
   .portrait-motion .wedding-calendar-frame {
     opacity: var(--calendar-grid-opacity, 0);
