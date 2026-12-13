@@ -108,11 +108,24 @@ const portraitTitles = portraitStage.querySelectorAll(".portrait-title-text");
 function fitPortraitTitles() {
   // The frame's client width excludes both side borders.
   const availableWidth = polaroidFrame.clientWidth - 2;
-  for (const title of portraitTitles) {
-    if (availableWidth > 0 && title.offsetWidth > 0) {
-      title.style.setProperty("--portrait-title-scale", availableWidth / title.offsetWidth);
-    }
-  }
+  const [chinese, vietnamese] = portraitTitles;
+  if (availableWidth <= 0 || !chinese.offsetWidth || !vietnamese.offsetWidth) return;
+
+  const measure = (title) => {
+    const scale = availableWidth / title.offsetWidth;
+    const center = title.parentElement.offsetTop + title.offsetTop + title.offsetHeight / 2;
+    return { scale, center, height: title.offsetHeight * scale };
+  };
+  const first = measure(chinese);
+  const second = measure(vietnamese);
+  const desiredGap = 12;
+  const shift = Math.max(0, (first.height / 2 + second.height / 2 + desiredGap
+    - (second.center - first.center)) / 2);
+
+  chinese.style.setProperty("--portrait-title-scale", first.scale);
+  vietnamese.style.setProperty("--portrait-title-scale", second.scale);
+  chinese.style.setProperty("--portrait-title-shift", `-${shift}px`);
+  vietnamese.style.setProperty("--portrait-title-shift", `${shift}px`);
 }
 
 const portraitTitleObserver = new ResizeObserver(fitPortraitTitles);

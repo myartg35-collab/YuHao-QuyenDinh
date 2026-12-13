@@ -170,6 +170,6 @@
 
 .portrait-title-text {
   display: inline-block;
-  transform: scale(var(--portrait-title-scale, 1));
+  transform: translateY(var(--portrait-title-shift, 0px)) scale(var(--portrait-title-scale, 1));
   transform-origin: center;
 }
