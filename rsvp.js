@@ -1,4 +1,13 @@
 const translations = {
+  "calendarMonth": ["2027年五月","Tháng 5 năm 2027"],
+  "calendarEntry": ["開放入場","Đón khách"],
+  "calendarDay0": ["週一","T2"],
+  "calendarDay1": ["週二","T3"],
+  "calendarDay2": ["週三","T4"],
+  "calendarDay3": ["週四","T5"],
+  "calendarDay4": ["週五","T6"],
+  "calendarDay5": ["週六","T7"],
+  "calendarDay6": ["週日","CN"],
   "navDetails": [
     "婚禮資訊",
     "Thông tin lễ cưới"
