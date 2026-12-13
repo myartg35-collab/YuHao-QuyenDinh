@@ -321,7 +321,7 @@
   align-content: start;
   padding: var(--wedding-card-top) var(--wedding-card-gutter) 1rem;
   text-align: center;
-  background: #eee5db url("wedding-le-clair-hq.webp") 52% center / cover no-repeat;
+  background: #eee5db url("wedding-le-clair-hq.webp") 51% center / cover no-repeat;
 }
 .wedding-venue-content {
   width: min(100%, calc(var(--wedding-card-scene-width) - 2 * var(--wedding-card-gutter)));
@@ -337,7 +337,7 @@
   display: block;
   width: auto;
   height: clamp(5.3rem, 14svh, 8.1rem);
-  margin: calc(clamp(1rem, 3svh, 1.75rem) + .45rem) auto 0;
+  margin: calc(clamp(1rem, 3svh, 1.75rem) + 1.45rem) auto 0;
 }
 .wedding-venue-name {
   margin: 0;
