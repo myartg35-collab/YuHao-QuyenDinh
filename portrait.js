@@ -15,8 +15,8 @@ function paintSections() {
   const height = window.innerHeight;
   for (const page of scrollPages) {
     const { top, bottom } = page.getBoundingClientRect();
-    const entrance = easePhase(1 - top / height, .05, .33);
-    const exit = easePhase(1 - bottom / height, .76, .98);
+    const entrance = easePhase(1 - top / height, .02, .22);
+    const exit = easePhase(1 - bottom / height, .79, 1);
     page.style.setProperty("--section-opacity", (entrance * (1 - exit)).toFixed(3));
   }
 }
