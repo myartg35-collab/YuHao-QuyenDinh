@@ -30,6 +30,14 @@ function measureScrollPages() {
   queuePortrait();
 }
 
+const rsvpSection = document.querySelector("#rsvp");
+
+function paintRsvp() {
+  const top = rsvpSection.getBoundingClientRect().top;
+  const entrance = easePhase(1 - top / window.innerHeight, .02, .32);
+  rsvpSection.style.setProperty("--rsvp-opacity", entrance.toFixed(3));
+}
+
 function paintSections() {
   for (const { track, viewport, height, overflow, calendar, venue, attire } of scrollPages) {
     if (!height) continue;
@@ -112,6 +120,7 @@ function paintPortrait() {
   portraitStage.style.setProperty("--copy-offset", (36 * (1 - copy) - 52 * copyExit) + "px");
   portraitCopy.inert = copy * (1 - copyExit) < .55;
   paintSections();
+  paintRsvp();
   document.documentElement.classList.toggle("portrait-revealed", scroll >= distance + 72);
 }
 

@@ -456,3 +456,8 @@
   font-size: clamp(.83rem, 3.2vw, 1rem);
   text-wrap: balance;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-motion #rsvp { opacity: var(--rsvp-opacity, 1); }
+  .portrait-motion #rsvp:is(:focus-within, :target) { opacity: 1; }
+}
