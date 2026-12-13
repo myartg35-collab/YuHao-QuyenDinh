@@ -1,5 +1,6 @@
 const translations = {
-  "calendarMonth": ["2027年五月","Tháng 5 năm 2027"],
+  "calendarMonth": ["五月","Tháng 5"],
+  "calendarYear": ["2027年","2027"],
   "calendarEntry": ["開放入場","Đón khách"],
   "calendarDay0": ["週一","T2"],
   "calendarDay1": ["週二","T3"],
