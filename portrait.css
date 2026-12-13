@@ -1,3 +1,4 @@
+:root { --wedding-scroll-pace: 1.15; }
 @font-face {
   font-family: "Wedding Title TC";
   src: url("cover-title-tc.woff2") format("woff2");
@@ -102,7 +103,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .portrait-motion .portrait-scene {
     --stage-height: max(28rem, 100svh);
-    min-height: calc(var(--stage-height) + 165svh + var(--portrait-hold-svh) * 1svh);
+    min-height: calc(var(--stage-height) + (165svh + var(--portrait-hold-svh) * 1svh) * var(--wedding-scroll-pace));
   }
   .portrait-motion .portrait-stage { position: sticky; top: 0; }
   .portrait-motion .top { position: fixed; inset: 0 0 auto; }
@@ -207,7 +208,7 @@
     pointer-events: none;
   }
   .portrait-motion .wedding-page-track {
-    min-height: calc(156svh + var(--page-overflow, 0px));
+    min-height: calc(100svh + 56svh * var(--wedding-scroll-pace) + var(--page-overflow, 0px));
   }
   .portrait-motion .wedding-page-viewport {
     position: sticky;
@@ -348,15 +349,18 @@
   padding-inline-end: .2rem;
   text-align: right;
   color: #fff;
-  font: 700 clamp(1.3rem, 5vw, 1.8rem)/1.15 "Wedding Entry TC", cursive;
+  font: 700 clamp(1.75rem, 8.2vw, 2.75rem)/1.15 "Wedding Entry TC", cursive;
   text-shadow: 0 1px 3px #39291f, 0 2px 7px #39291f;
 }
 .wedding-entry-time:lang(vi) { font-family: "Wedding Entry VI", cursive; }
 @media (prefers-reduced-motion: no-preference) {
   .portrait-motion .wedding-page-track[data-calendar-page] {
-    min-height: calc(174svh + var(--page-overflow, 0px));
+    min-height: calc(100svh + 86svh * var(--wedding-scroll-pace) + var(--page-overflow, 0px));
   }
-  .portrait-motion .wedding-calendar-content {
+  .portrait-motion .wedding-calendar {
     opacity: var(--calendar-opacity, 0);
+  }
+  .portrait-motion .wedding-entry-time {
+    opacity: var(--entry-time-opacity, 0);
   }
 }

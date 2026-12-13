@@ -3,6 +3,7 @@ const portraitStage = portraitScene.querySelector(".portrait-stage");
 const portraitCopy = portraitStage.querySelector(".hero-copy");
 const scrollMotion = matchMedia("(prefers-reduced-motion: no-preference)");
 const holdUnits = parseFloat(getComputedStyle(portraitScene).getPropertyValue("--portrait-hold-svh")) || 0;
+const scrollPace = Number(getComputedStyle(document.documentElement).getPropertyValue("--wedding-scroll-pace")) || 1;
 const clampProgress = (value) => Math.max(0, Math.min(1, value));
 function easePhase(progress, start, end) {
   const phase = clampProgress((progress - start) / (end - start));
@@ -31,15 +32,19 @@ function paintSections() {
   for (const { track, viewport, height, overflow, calendar } of scrollPages) {
     if (!height) continue;
     const scroll = -track.getBoundingClientRect().top;
-    const entrance = easePhase(scroll / height, 0, .18);
-    const hold = calendar ? .18 : 0;
-    const exit = easePhase((scroll - overflow) / height, .34 + hold, .56 + hold);
-    const offset = Math.max(0, Math.min(overflow, scroll - height * (.22 + hold)));
+    const duration = height * scrollPace;
+    const phase = scroll / duration;
+    const entrance = easePhase(phase, 0, .18);
+    const hold = calendar ? .30 : 0;
+    const exit = easePhase((scroll - overflow) / duration, .34 + hold, .56 + hold);
+    const offset = Math.max(0, Math.min(overflow, scroll - duration * (calendar ? .57 : .22)));
     const opacity = entrance * (1 - exit);
     viewport.style.setProperty("--section-opacity", opacity.toFixed(3));
     if (calendar) {
-      const reveal = easePhase(scroll / height, .19, .34);
+      const reveal = easePhase(phase, .21, .36);
+      const entryTime = easePhase(phase, .40, .55);
       viewport.style.setProperty("--calendar-opacity", reveal.toFixed(3));
+      viewport.style.setProperty("--entry-time-opacity", entryTime.toFixed(3));
     }
     viewport.style.setProperty("--page-offset", -offset + "px");
     viewport.toggleAttribute("data-visible", opacity > .1);
