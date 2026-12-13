@@ -461,3 +461,10 @@
   .portrait-motion #rsvp { opacity: var(--rsvp-opacity, 1); }
   .portrait-motion #rsvp:is(:focus-within, :target) { opacity: 1; }
 }
+
+/* One body type style across the date, venue, and attire cards. */
+.wedding-calendar :is(.wedding-date p, .wedding-event-times, .wedding-event-times time, table, th, .wedding-calendar-day, .countdown-title, .count-cards b, .count-cards span),
+.wedding-venue-info :is(.wedding-venue-name, .wedding-venue-hall, .wedding-venue-hall strong, address),
+.wedding-attire-info :is(.attire-sentence, .palette li) {
+  font: 400 1rem/1.65 var(--body);
+}
