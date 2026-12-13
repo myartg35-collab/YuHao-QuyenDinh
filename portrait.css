@@ -235,12 +235,13 @@
 .wedding-pages {
   --wedding-card-scene-width: 34rem;
   --wedding-card-gutter: clamp(.75rem, 3vw, 1rem);
+  --wedding-card-top: calc(max(5rem, 10svh) + .5rem);
 }
 .wedding-page-details {
   width: min(100%, var(--wedding-card-scene-width));
   margin-inline: auto;
   align-content: start;
-  padding: calc(max(5rem, 10svh) + .5rem) var(--wedding-card-gutter) 1rem;
+  padding: var(--wedding-card-top) var(--wedding-card-gutter) 1rem;
   background: #d5d8e3 url("wedding-calendar.webp") center top / cover no-repeat;
   color: var(--mocha);
   text-align: center;
@@ -317,14 +318,16 @@
   translate: 0 -.06rem;
 }
 .wedding-page-venue {
-  align-content: center;
-  padding: clamp(3rem, 8svh, 4.5rem) var(--wedding-card-gutter);
+  align-content: start;
+  padding: var(--wedding-card-top) var(--wedding-card-gutter) 1rem;
   text-align: center;
   background: #eee5db url("wedding-le-clair-hq.webp") center center / cover no-repeat;
 }
-.wedding-venue-info {
+.wedding-venue-content {
   width: min(100%, calc(var(--wedding-card-scene-width) - 2 * var(--wedding-card-gutter)));
   justify-self: center;
+}
+.wedding-venue-info {
   padding: .75rem clamp(.8rem, 4vw, 1.4rem);
   border: 1px solid var(--line);
   border-radius: .65rem;
@@ -334,15 +337,15 @@
   display: block;
   width: auto;
   height: clamp(5.3rem, 14svh, 8.1rem);
-  margin: 0 auto clamp(.8rem, 2.2svh, 1.35rem);
+  margin: clamp(1rem, 3svh, 1.75rem) auto 0;
 }
 .wedding-venue-name {
   margin: 0;
   text-wrap: balance;
   font-size: clamp(1.35rem, 4.6vw, 2rem);
 }
-.wedding-venue-address-label {
-  margin: clamp(.7rem, 2svh, 1.1rem) 0 .25rem;
+.wedding-venue-hall {
+  margin: .25rem 0 .55rem;
   font-weight: 600;
 }
 .wedding-venue-info address {
@@ -355,8 +358,8 @@
   .portrait-motion .wedding-page-track[data-venue-page] {
     min-height: calc(100svh + 68svh * var(--wedding-scroll-pace) + var(--page-overflow, 0px));
   }
-  .portrait-motion .wedding-venue-info { opacity: var(--venue-opacity, 0); }
-  .portrait-motion .wedding-venue-info:focus-within { opacity: 1; }
+  .portrait-motion .wedding-venue-content { opacity: var(--venue-opacity, 0); }
+  .portrait-motion .wedding-venue-content:focus-within { opacity: 1; }
 }
 .wedding-page-attire { width: min(52rem, calc(100% - 2rem)); margin-inline: auto; }
 

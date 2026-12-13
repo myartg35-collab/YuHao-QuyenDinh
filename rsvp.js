@@ -1,6 +1,6 @@
 const translations = {
   "weddingVenueHeading": ["婚禮地點", "Địa điểm tổ chức"],
-  "weddingAddressLabel": ["地址", "Địa chỉ"],
+  "weddingHallLabel": ["宴會廳: Le Clair", "Sảnh tiệc: Le Clair"],
   "weddingDateLabel": ["婚禮日期", "Ngày cưới"],
   "weddingDateFull": ["2027/05/15", "15/05/2027"],
   "weddingWeekday": ["星期六", "Thứ Bảy"],
