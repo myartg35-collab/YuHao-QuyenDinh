@@ -303,19 +303,19 @@
   align-content: center;
   padding: clamp(3rem, 8svh, 4.5rem) .75rem;
   text-align: center;
-  background: #eee5db url("wedding-le-clair.webp") center center / cover no-repeat;
+  background: #eee5db url("wedding-le-clair-hq.webp") center center / cover no-repeat;
 }
 .wedding-venue-info {
   width: min(100%, 37rem);
   justify-self: center;
   padding: clamp(1.05rem, 3svh, 1.5rem) clamp(.9rem, 4vw, 1.65rem);
   border-radius: .45rem;
-  background: #fffbf3ee;
+  background: #fffbf3d9;
 }
 .wedding-venue-logo {
   display: block;
   width: auto;
-  height: clamp(4.6rem, 12svh, 7rem);
+  height: clamp(5.3rem, 14svh, 8.1rem);
   margin: 0 auto clamp(.8rem, 2.2svh, 1.35rem);
 }
 .wedding-venue-info h2 {
