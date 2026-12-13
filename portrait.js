@@ -11,6 +11,7 @@ function easePhase(progress, start, end) {
 
 const scrollPages = Array.from(document.querySelectorAll("[data-scroll-page]"), (track) => ({
   track,
+  calendar: track.hasAttribute("data-calendar-page"),
   viewport: track.querySelector(".wedding-page-viewport"),
   content: track.querySelector(".wedding-page"),
   height: 0,
@@ -27,14 +28,19 @@ function measureScrollPages() {
 }
 
 function paintSections() {
-  for (const { track, viewport, height, overflow } of scrollPages) {
+  for (const { track, viewport, height, overflow, calendar } of scrollPages) {
     if (!height) continue;
     const scroll = -track.getBoundingClientRect().top;
     const entrance = easePhase(scroll / height, 0, .18);
-    const exit = easePhase((scroll - overflow) / height, .34, .56);
-    const offset = Math.max(0, Math.min(overflow, scroll - height * .22));
+    const hold = calendar ? .18 : 0;
+    const exit = easePhase((scroll - overflow) / height, .34 + hold, .56 + hold);
+    const offset = Math.max(0, Math.min(overflow, scroll - height * (.22 + hold)));
     const opacity = entrance * (1 - exit);
     viewport.style.setProperty("--section-opacity", opacity.toFixed(3));
+    if (calendar) {
+      const reveal = easePhase(scroll / height, .19, .34);
+      viewport.style.setProperty("--calendar-opacity", reveal.toFixed(3));
+    }
     viewport.style.setProperty("--page-offset", -offset + "px");
     viewport.toggleAttribute("data-visible", opacity > .1);
   }

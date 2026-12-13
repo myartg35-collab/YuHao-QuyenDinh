@@ -102,8 +102,8 @@
 }
 </style>
 <script src="rsvp.js?v=1.2.1" defer></script>
-<link rel="stylesheet" href="portrait.css?v=1.2.2">
-<script src="portrait.js?v=1.1.7" defer></script>
+<link rel="stylesheet" href="portrait.css?v=1.2.3">
+<script src="portrait.js?v=1.2.3" defer></script>
 </head>
 <body>
 <header class="top"><nav class="nav">
@@ -130,8 +130,9 @@
 </div>
 </section>
 <div class="wedding-pages">
-<div class="wedding-page-track" data-scroll-page><div class="wedding-page-viewport">
+<div class="wedding-page-track" data-scroll-page data-calendar-page><div class="wedding-page-viewport">
 <section class="wedding-page wedding-page-details" id="details" aria-labelledby="calendar-month">
+<div class="wedding-calendar-content">
 <div class="wedding-calendar">
 <div class="wedding-calendar-frame">
 <h2 id="calendar-month" class="wedding-calendar-heading"><span class="wedding-calendar-month"><span class="wedding-calendar-number" aria-hidden="true">05</span> <span data-t="calendarMonth">五月</span></span> <span class="wedding-calendar-year" data-t="calendarYear">2027年</span></h2>
@@ -143,10 +144,8 @@
 <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
 <tr><td>31</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
 </div>
-<div class="wedding-calendar-times">
-<p><time datetime="2027-05-15T18:00:00+07:00">18:00</time> <span data-t="calendarEntry">開放入場</span></p>
-<p><time datetime="2027-05-15T19:00:00+07:00">19:00</time> <span data-t="ceremony">典禮開始</span></p>
 </div>
+<p class="wedding-entry-time"><time datetime="2027-05-15T18:00:00+07:00">18:00</time> <span data-t="calendarEntry">開放入場</span></p>
 </div></section></div></div>
 <div class="wedding-page-track" data-scroll-page><div class="wedding-page-viewport">
 <section class="wedding-page wedding-page-venue" aria-labelledby="venue-name">

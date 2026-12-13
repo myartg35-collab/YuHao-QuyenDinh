@@ -298,18 +298,6 @@
   border-radius: 50%;
   font-weight: 600;
 }
-.wedding-calendar-times {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .2rem .55rem;
-  margin-top: .3rem;
-  padding: .35rem .35rem .05rem;
-  font-size: clamp(.72rem, 2vw, .83rem);
-  font-weight: 600;
-}
-.wedding-calendar-times p { margin: 0; }
-.wedding-calendar-times time { font-variant-numeric: tabular-nums; }
 .wedding-page-venue {
   align-content: end;
   padding-inline: 1rem;
@@ -337,3 +325,38 @@
 }
 .wedding-page-venue .venue-map { height: clamp(9rem, 28svh, 16rem); }
 .wedding-page-attire { width: min(52rem, calc(100% - 2rem)); margin-inline: auto; }
+
+@font-face {
+  font-family: "Wedding Entry TC";
+  src: url("wedding-entry-zh.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Wedding Entry VI";
+  src: url("wedding-entry-vi.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+.wedding-calendar-content {
+  justify-self: center;
+  width: min(100%, 20rem);
+}
+.wedding-calendar-content .wedding-calendar { width: 100%; }
+.wedding-entry-time {
+  margin-top: .55rem;
+  padding-inline-end: .2rem;
+  text-align: right;
+  color: #fff;
+  font: 700 clamp(1.3rem, 5vw, 1.8rem)/1.15 "Wedding Entry TC", cursive;
+  text-shadow: 0 1px 3px #39291f, 0 2px 7px #39291f;
+}
+.wedding-entry-time:lang(vi) { font-family: "Wedding Entry VI", cursive; }
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-motion .wedding-page-track[data-calendar-page] {
+    min-height: calc(174svh + var(--page-overflow, 0px));
+  }
+  .portrait-motion .wedding-calendar-content {
+    opacity: var(--calendar-opacity, 0);
+  }
+}
