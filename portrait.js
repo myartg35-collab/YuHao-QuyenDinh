@@ -13,6 +13,7 @@ function easePhase(progress, start, end) {
 const scrollPages = Array.from(document.querySelectorAll("[data-scroll-page]"), (track) => ({
   track,
   calendar: track.hasAttribute("data-calendar-page"),
+  venue: track.hasAttribute("data-venue-page"),
   viewport: track.querySelector(".wedding-page-viewport"),
   content: track.querySelector(".wedding-page"),
   height: 0,
@@ -29,15 +30,15 @@ function measureScrollPages() {
 }
 
 function paintSections() {
-  for (const { track, viewport, height, overflow, calendar } of scrollPages) {
+  for (const { track, viewport, height, overflow, calendar, venue } of scrollPages) {
     if (!height) continue;
     const scroll = -track.getBoundingClientRect().top;
     const duration = height * scrollPace;
     const phase = scroll / duration;
     const entrance = easePhase(phase, 0, .18);
-    const hold = calendar ? .30 : 0;
+    const hold = calendar ? .30 : venue ? .12 : 0;
     const exit = easePhase((scroll - overflow) / duration, .34 + hold, .56 + hold);
-    const offset = Math.max(0, Math.min(overflow, scroll - duration * (calendar ? .57 : .22)));
+    const offset = Math.max(0, Math.min(overflow, scroll - duration * (calendar ? .57 : venue ? .40 : .22)));
     const opacity = entrance * (1 - exit);
     viewport.style.setProperty("--section-opacity", opacity.toFixed(3));
     if (calendar) {
@@ -45,6 +46,10 @@ function paintSections() {
       const entryTime = easePhase(phase, .40, .55);
       viewport.style.setProperty("--calendar-opacity", reveal.toFixed(3));
       viewport.style.setProperty("--entry-time-opacity", entryTime.toFixed(3));
+    }
+    if (venue) {
+      const reveal = easePhase(phase, .21, .39);
+      viewport.style.setProperty("--venue-opacity", reveal.toFixed(3));
     }
     viewport.style.setProperty("--page-offset", -offset + "px");
     viewport.toggleAttribute("data-visible", opacity > .1);
