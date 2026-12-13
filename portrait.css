@@ -466,5 +466,5 @@
 .wedding-calendar :is(.wedding-date p, .wedding-event-times, .wedding-event-times time, table, th, .wedding-calendar-day, .countdown-title, .count-cards b, .count-cards span),
 .wedding-venue-info :is(.wedding-venue-name, .wedding-venue-hall, .wedding-venue-hall strong, address),
 .wedding-attire-info :is(.attire-sentence, .palette li) {
-  font: 400 1rem/1.65 var(--body);
+  font: 400 14px/1.65 var(--body);
 }
