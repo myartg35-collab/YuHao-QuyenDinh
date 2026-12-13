@@ -36,14 +36,23 @@ function paintSections() {
     const duration = height * scrollPace;
     const phase = scroll / duration;
     const entrance = easePhase(phase, 0, .18);
-    const hold = calendar ? .30 : venue ? .12 : 0;
+    const hold = calendar ? .44 : venue ? .12 : 0;
     const exit = easePhase((scroll - overflow) / duration, .34 + hold, .56 + hold);
-    const offset = Math.max(0, Math.min(overflow, scroll - duration * (calendar ? .57 : venue ? .40 : .22)));
+    const offset = Math.max(0, Math.min(overflow, scroll - duration * (calendar ? .72 : venue ? .40 : .22)));
     const opacity = entrance * (1 - exit);
     viewport.style.setProperty("--section-opacity", opacity.toFixed(3));
     if (calendar) {
-      const reveal = easePhase(phase, .21, .36);
-      viewport.style.setProperty("--calendar-opacity", reveal.toFixed(3));
+      const card = easePhase(phase, .21, .36);
+      const heading = easePhase(phase, .38, .45);
+      const date = easePhase(phase, .43, .50);
+      const times = easePhase(phase, .48, .56);
+      const grid = easePhase(phase, .57, .72);
+      viewport.style.setProperty("--calendar-card-opacity", card.toFixed(3));
+      viewport.style.setProperty("--calendar-heading-clip", (100 * (1 - heading)).toFixed(1) + "%");
+      viewport.style.setProperty("--calendar-date-clip", (100 * (1 - date)).toFixed(1) + "%");
+      viewport.style.setProperty("--calendar-times-clip", (100 * (1 - times)).toFixed(1) + "%");
+      viewport.style.setProperty("--calendar-grid-opacity", grid.toFixed(3));
+      viewport.style.setProperty("--calendar-grid-offset", (24 * (1 - grid)).toFixed(1) + "px");
     }
     if (venue) {
       const reveal = easePhase(phase, .21, .39);

@@ -400,9 +400,22 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .portrait-motion .wedding-page-track[data-calendar-page] {
-    min-height: calc(100svh + 86svh * var(--wedding-scroll-pace) + var(--page-overflow, 0px));
+    min-height: calc(100svh + 100svh * var(--wedding-scroll-pace) + var(--page-overflow, 0px));
   }
   .portrait-motion .wedding-calendar {
-    opacity: var(--calendar-opacity, 0);
+    opacity: var(--calendar-card-opacity, 0);
+  }
+  .portrait-motion .wedding-date h2 {
+    clip-path: inset(0 0 var(--calendar-heading-clip, 100%) 0);
+  }
+  .portrait-motion .wedding-date p {
+    clip-path: inset(0 0 var(--calendar-date-clip, 100%) 0);
+  }
+  .portrait-motion .wedding-event-times {
+    clip-path: inset(0 0 var(--calendar-times-clip, 100%) 0);
+  }
+  .portrait-motion .wedding-calendar-frame {
+    opacity: var(--calendar-grid-opacity, 0);
+    translate: 0 var(--calendar-grid-offset, 24px);
   }
 }
