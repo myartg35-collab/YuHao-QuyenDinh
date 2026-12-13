@@ -156,3 +156,14 @@
   opacity: 1;
   translate: none;
 }
+
+@font-face {
+  font-family: "Wedding Caption VI";
+  src: url("cover-caption-vi.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+.portrait-frame-caption:lang(vi) {
+  font-family: "Wedding Caption VI", cursive;
+  font-weight: 500;
+}

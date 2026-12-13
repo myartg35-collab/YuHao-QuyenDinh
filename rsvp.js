@@ -31,6 +31,7 @@ const translations = {
     "以上為胡志明市當地時間（UTC+7）",
     "Giờ địa phương tại Thành phố Hồ Chí Minh (UTC+7)"
   ],
+  "portraitCaption": ["我們來自不同的地方，卻走向了同一個未來。","Chúng mình đến từ những nơi khác nhau, nhưng cùng bước về một tương lai."],
   "countTitle": [
     "跨國親友大集合倒數中，還剩下...",
     "Đếm ngược đến ngày bạn bè và gia đình từ khắp nơi hội tụ, còn..."
